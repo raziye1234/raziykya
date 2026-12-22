@@ -73,10 +73,9 @@
   <h1>Raziye Kaya</h1>
   <div class="kulp">@raziykya</div>
   <p class="tanitim">
-    Ben Raziye. Edebiyat ve arkeoloji okudum, Alaçatı'da ailemizin butik oteli Kaktüshan'da çalışıyorum,
-    şimdi yurtdışında burslu yüksek lisansın peşindeyim. Burada sürekli değişen, güncellenen bir kız
-    göreceksin. Ne deniyorsam buraya koyuyorum: başvurduğum programlar, kurduğum sistemler,
-    ürettiğim şeyler. Bir uzman olduğum için değil, denediğim için.
+    Ben Raziye. Edebiyat okudum, yanına tarih öncesi arkeolojisi ve sanat tarihi ekledim. Şimdi Yeni Türk
+    Edebiyatı'nda tez yazıyorum, bir yandan da Alaçatı'da ailemizin oteli Kaktüshan'da çalışıyorum.
+    Farklı alanları birleştirip otelciliğe yeni işler kuruyorum. Ne deniyorsam buraya koyuyorum.
   </p>
 </header>
 
@@ -106,8 +105,14 @@
    ========================================================= */
 
 const URUNLER = [
+  { etiket:"Kitap", ad:"Mağaram Toprak Olur",
+    aciklama:"İlk şiir kitabım. Susturulan seslerin, taşların ve kuyuların içinde biriken hikayeler.",
+    durum:"satista", fiyat:"", link:"https://www.kitapyurdu.com/kitap/magaram-toprak-olur/771667.html" },
   { etiket:"Otelcilik", ad:"Otel Yorum Sistemi Kiti",
     aciklama:"Masa kartı, QR ve misafire giden mesaj şablonları. Kaktüshan'da kurduğum sistem.",
+    durum:"yakinda", fiyat:"", link:"" },
+  { etiket:"Otelcilik", ad:"Kişiye Özel Gezi Rotası",
+    aciklama:"Gezi edebiyatından yola çıkan, sana göre hazırlanmış rota. Kaktüshan misafirlerine QR kartla veriyorum.",
     durum:"yakinda", fiyat:"", link:"" },
   { etiket:"Akademi", ad:"IELTS Reading Hata Raporu Şablonu",
     aciklama:"Her denemeden sonra yanlışları 4 kalıba ayırdığım rapor ve 30 dakikalık günlük plan.",
@@ -120,7 +125,7 @@ const URUNLER = [
 const BOLUMLER = [
   {
     ad:"Otelcilik",
-    giris:"Otelde gördüğüm bir sorunu küçük bir sisteme çeviriyorum: yorum toplama, oda hikayesi, QR sayfası. Burada hangi programlara baktığımı ve neyi nasıl kurduğumu bulacaksın.",
+    giris:"Kaktüshan'da gördüğüm sorunları araştırıp küçük sistemlere çeviriyorum: yorum toplama, oda hikayesi, QR sayfası. Gezi edebiyatından rotalar çıkarıyorum: odadaki QR kartla açılıyor, isteyen misafire kişiye özel rota hazırlıyorum.",
     takip:[
       { ad:"Stipendium Hungaricum: Turizm Yönetimi (BGE Budapeşte)", tarih:"15 Ocak 2027", son:"2027-01-15",
         not:"Tam burs. İngilizce. Otel deneyimini değerlendiriyorlar.",
@@ -136,7 +141,7 @@ const BOLUMLER = [
   },
   {
     ad:"Akademi",
-    giris:"Yeni Türk Edebiyatı yüksek lisansımı bitiriyorum. Tezim Anadolu seyahat edebiyatında arkeolojik miras üzerine. Yurtdışı başvurularımı ve IELTS hazırlığımı adım adım buraya yazıyorum.",
+    giris:"Tez dönemindeyim: Anadolu seyahat edebiyatında arkeolojik miras. Lisansta tarih öncesi arkeolojisinde çift anadal yaptım, hocamın yanında çalıştım. Gönüllü olarak editörlük ve yaratıcı yazarlık yaptım. Çorbada Tuzun Olsun Derneği, Darüşşafaka ve Yahya Kemal Müzesi'nde projelerde görev aldım. Çağdaş Yaşamı Destekleme Derneği'nde kitapları düzenleyip Türkan Saylan kitaplıklarını kurduk. Yurtdışı başvurularımı burada adım adım paylaşıyorum.",
     takip:[
       { ad:"Stipendium Hungaricum (Macaristan)", tarih:"15 Ocak 2027", son:"2027-01-15",
         not:"Harç, aylık burs, yurt ve sigorta. Programlar portaldan aranıyor.",
@@ -147,6 +152,11 @@ const BOLUMLER = [
       { ad:"Jean Monnet Bursu (2028-29 dönemi)", tarih:"Ağustos-Ekim 2027",
         not:"Türkiye vatandaşlarına AB ülkelerinde bir yıllık yüksek lisans bursu.",
         link:"https://www.eeas.europa.eu/delegations/turkiye/jean-monnet-burs-programi-2027-2028-akademik-yili-basvurulari-basladi_tr" }
+    ],
+    yazilar:[
+      { ad:"Mağaram Toprak Olur", not:"İlk şiir kitabım. Kitapyurdu'nda.", link:"https://www.kitapyurdu.com/kitap/magaram-toprak-olur/771667.html" },
+      { ad:"Sanatalart", not:"Uzun süre yazdığım yazılar.", link:"" },
+      { ad:"Daktilomun Nefesi", not:"Uzun süre yazdığım yazılar.", link:"" }
     ],
     icerikler:[
       { ad:"IELTS: her denemeden sonra yanlışları nasıl ayırıyorum", not:"Yakında.", link:"" },
@@ -214,6 +224,8 @@ $("#bolumler").innerHTML = BOLUMLER.map((b, i) => `
     <div class="baslik">Başvurulabilecekler</div>
     <div class="liste">${b.takip.map(x => satir(x, true)).join("")}</div>
     <p class="not">Tarihler 22.12.2026'da kontrol edildi. Başvurmadan önce resmi sayfaya bak.</p>
+    ${b.yazilar ? `<div class="baslik">Yazdıklarım</div>
+    <div class="liste">${b.yazilar.map(x => satir(x, false)).join("")}</div>` : ""}
     <div class="baslik">Süreci nasıl yürüttüm</div>
     <div class="liste">${b.icerikler.map(x => satir(x, false)).join("")}</div>
   </section>`).join("");
