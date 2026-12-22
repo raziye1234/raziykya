@@ -22,6 +22,12 @@
   h1{font:600 26px/1.2 Fraunces,serif}
   .kulp{color:var(--soluk);font-size:13px;margin-top:2px}
   .tanitim{font:italic 400 16.5px/1.6 Fraunces,serif;margin:16px 4px 0;text-align:left}
+  .gorevler{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .gorev-baslik{width:100%;font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk)}
+  .gorev{font:500 12.5px Inter;padding:5px 11px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart)}
+  .gorev::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+                 background:var(--vurgu);margin-right:7px;vertical-align:1px}
+  .gorev.tamam::before{background:var(--vurgu2)}
 
   .baslik{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);
           margin:30px 2px 10px}
@@ -114,11 +120,11 @@ const URUNLER = [
   { etiket:"Otelcilik", ad:"Kişiye Özel Gezi Rotası",
     aciklama:"Gezi edebiyatından yola çıkan, sana göre hazırlanmış rota. Kaktüshan misafirlerine QR kartla veriyorum.",
     durum:"yakinda", fiyat:"", link:"" },
-  { etiket:"Akademi", ad:"IELTS Reading Hata Raporu Şablonu",
+  { etiket:"Akademi", ad:"İngilizce Okuma Hata Raporu Şablonu",
     aciklama:"Her denemeden sonra yanlışları 4 kalıba ayırdığım rapor ve 30 dakikalık günlük plan.",
     durum:"yakinda", fiyat:"", link:"" },
   { etiket:"Sistemler", ad:"Burs Başvuru Takip Tablosu",
-    aciklama:"Program, son tarih, belge ve durum. Kendi başvurularımı bununla yürütüyorum.",
+    aciklama:"Program, son tarih, belge ve durum. Bütün başvuruların tek tabloda.",
     durum:"yakinda", fiyat:"", link:"" }
 ];
 
@@ -141,7 +147,7 @@ const BOLUMLER = [
   },
   {
     ad:"Akademi",
-    giris:"Tez dönemindeyim: Anadolu seyahat edebiyatında arkeolojik miras. Lisansta tarih öncesi arkeolojisinde çift anadal yaptım, hocamın yanında çalıştım. Bu da yetmedi, üzerine sanat tarihinde yandal yaptım. Gönüllü olarak editörlük ve yaratıcı yazarlık yaptım. Çorbada Tuzun Olsun Derneği, Darüşşafaka ve Yahya Kemal Müzesi'nde projelerde görev aldım. Çağdaş Yaşamı Destekleme Derneği'nde kitapları düzenleyip Türkan Saylan kitaplıklarını kurduk. Yurtdışı başvurularımı burada adım adım paylaşıyorum.",
+    giris:"Türk Dili ve Edebiyatı okudum. Şimdi Yeni Türk Edebiyatı'nda yüksek lisans tezimi yazıyorum: Anadolu seyahat edebiyatında arkeolojik miras. Lisansta tarih öncesi arkeolojisinde çift anadal yaptım, hocamın yanında çalıştım. Bu da yetmedi, üzerine sanat tarihinde yandal yaptım. Gönüllü olarak editörlük ve yaratıcı yazarlık yaptım. Çorbada Tuzun Olsun Derneği, Darüşşafaka ve Yahya Kemal Müzesi'nde projelerde görev aldım. Çağdaş Yaşamı Destekleme Derneği'nde kitapları düzenleyip Türkan Saylan kitaplıklarını kurduk.",
     takip:[
       { ad:"Stipendium Hungaricum (Macaristan)", tarih:"15 Ocak 2027", son:"2027-01-15",
         not:"Harç, aylık burs, yurt ve sigorta. Programlar portaldan aranıyor.",
@@ -159,8 +165,8 @@ const BOLUMLER = [
       { ad:"Daktilomun Nefesi", not:"Uzun süre yazdığım yazılar.", link:"" }
     ],
     icerikler:[
-      { ad:"IELTS: her denemeden sonra yanlışları nasıl ayırıyorum", not:"Yakında.", link:"" },
-      { ad:"Burs için program havuzunu nasıl daralttım", not:"Yakında.", link:"" }
+      { ad:"İngilizce okuma: her denemeden sonra yanlışları nasıl ayırıyorum", not:"Yakında.", link:"" },
+      { ad:"Tam burslu programlar nasıl bulunur", not:"Yakında.", link:"" }
     ]
   },
   {
@@ -171,6 +177,16 @@ const BOLUMLER = [
         not:"İş fikri için aşamalı destek programı. Takvimi TÜBİTAK sayfasından izle.",
         link:"https://www.tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/icerik-1512-girisimcilik-destek-programi-bigg" }
     ],
+    kitaplar:[
+      { ad:"Atomik Alışkanlıklar · James Clear",
+        not:"Gözlem: Seni değiştiren, her gün tekrar ettiğin küçük davranışlar. Yöntem: Yeni işi zaten yaptığın bir işe bağla. Kahveni koyduktan sonra 10 dakika okumak gibi." },
+      { ad:"Pür Dikkat · Cal Newport",
+        not:"Gözlem: Bölünmeden uzun süre tek işe odaklanabilmek bugün en nadir beceri. Yöntem: Takvime derin çalışma bloğu koy; blok boyunca telefon başka odada, ekranda tek iş." },
+      { ad:"Düşüncenin Gücü · James Allen",
+        not:"Gözlem: Kafanda en çok tekrar ettiğin düşünce, gününün biçimini belirliyor. Yöntem: Akşam seni durduran bir düşünceyi yaz, yanına onu yarın atacağın tek adıma çeviren cümleyi ekle." },
+      { ad:"İktidar · Robert Greene",
+        not:"Gözlem: Jüri, mentör ya da müşteri karşısında ne söylediğin kadar nasıl durduğun da okunuyor. Yöntem: Önemli bir görüşmeden önce üç satır yaz: ne istiyorum, karşımdaki ne istiyor, neyi söylemeyeceğim." }
+    ],
     icerikler:[
       { ad:"Ses ve renk tetikleyicili sayacım", not:"Yakında.", link:"" },
       { ad:"Karakterine göre plan: neden 3 saatlik planlayıcı işe yaramıyor", not:"Yakında.", link:"" }
@@ -179,6 +195,11 @@ const BOLUMLER = [
 ];
 
 /* ---------- çizim (buraya dokunmana gerek yok) ---------- */
+const SIRA = ["Sistemler", "Akademi", "Otelcilik"];
+BOLUMLER.sort((a, b) => SIRA.indexOf(a.ad) - SIRA.indexOf(b.ad));
+const URUN_SIRA = ["Kitap", "Sistemler", "Akademi", "Otelcilik"];
+URUNLER.sort((a, b) => URUN_SIRA.indexOf(a.etiket) - URUN_SIRA.indexOf(b.etiket));
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -226,6 +247,8 @@ $("#bolumler").innerHTML = BOLUMLER.map((b, i) => `
     <p class="not">Tarihler 22.12.2026'da kontrol edildi. Başvurmadan önce resmi sayfaya bak.</p>
     ${b.yazilar ? `<div class="baslik">Yazdıklarım</div>
     <div class="liste">${b.yazilar.map(x => satir(x, false)).join("")}</div>` : ""}
+    ${b.kitaplar ? `<div class="baslik">Okuduklarımdan</div>
+    <div class="liste">${b.kitaplar.map(x => satir(x, false)).join("")}</div>` : ""}
     <div class="baslik">Süreci nasıl yürüttüm</div>
     <div class="liste">${b.icerikler.map(x => satir(x, false)).join("")}</div>
   </section>`).join("");
