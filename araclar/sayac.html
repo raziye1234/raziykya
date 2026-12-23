@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ses ve renk tetikleyicili sayaç | raziykya</title>
+<meta name="description" content="Gününü renkli bloklara böl. Blok bitince ses çalar, ekranın rengi değişir. Hesap gerekmez, telefonda da çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --zemin:#F4EDE3; --kart:#FFFBF5; --murekkep:#2B2420; --soluk:#7A6D63;
+    --vurgu:#B5562F; --vurgu2:#5F6B4E; --cizgi:#E5D9CA; --renk:#245E73;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--zemin);color:var(--murekkep);font:15px/1.55 Inter,system-ui,sans-serif;
+       -webkit-font-smoothing:antialiased;min-height:100vh;transition:background .8s}
+  .sayfa{max-width:520px;margin:0 auto;padding:24px 18px 60px}
+  .geri{font-size:13px;color:var(--soluk);text-decoration:none}
+  h1{font:600 26px/1.2 Fraunces,serif;margin:14px 0 8px}
+  .giris{font:italic 16px/1.6 Fraunces,serif}
+  .baslik{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin:26px 2px 10px}
+  .hazir{display:flex;flex-wrap:wrap;gap:6px}
+  .hazir button,.kucuk{font:500 13px Inter;padding:7px 12px;border-radius:999px;border:1px solid var(--cizgi);
+    background:var(--kart);color:var(--murekkep);cursor:pointer}
+  .blok{display:grid;grid-template-columns:1fr 74px auto auto;gap:8px;align-items:center;background:var(--kart);
+    border:1px solid var(--cizgi);border-left:6px solid var(--r);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+  .blok input{font:500 15px Inter;border:0;background:transparent;color:inherit;width:100%;padding:6px 2px;min-width:0}
+  .blok input[type=number]{text-align:right;border-bottom:1px dashed var(--cizgi)}
+  .blok .dk{font-size:12px;color:var(--soluk)}
+  .renkler{display:flex;gap:4px}
+  .renkler span{width:18px;height:18px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+  .renkler span.secili{border-color:var(--murekkep)}
+  .sil{border:0;background:none;color:var(--soluk);font-size:18px;cursor:pointer;padding:0 4px}
+  .secenek{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 2px}
+  .secenek input{margin-top:4px;accent-color:var(--vurgu)}
+  .toplam{font-size:13px;color:var(--soluk);margin:4px 2px}
+  .ana{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:999px;background:var(--murekkep);
+    color:#fff;font:600 16px Inter;cursor:pointer}
+  .not{font-size:12.5px;color:var(--soluk);margin-top:14px;line-height:1.5}
+
+  /* çalışırken */
+  #calis{display:none;position:fixed;inset:0;background:var(--renk);color:#fff;transition:background .8s;
+    padding:max(20px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));flex-direction:column}
+  body.calisiyor #calis{display:flex}
+  body.calisiyor .sayfa{display:none}
+  .ust{display:flex;justify-content:space-between;font:500 13px Inter;opacity:.85}
+  .orta{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px}
+  .ad{font:600 30px/1.2 Fraunces,serif}
+  .sure{font:600 clamp(64px,22vw,120px)/1 Inter;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .durum{font-size:14px;opacity:.85;min-height:21px}
+  .sonraki{font-size:14px;opacity:.75;margin-top:10px}
+  .serit{display:flex;gap:3px;height:8px;margin:14px 0}
+  .serit i{flex:var(--g);background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden;position:relative}
+  .serit i b{position:absolute;inset:0 auto 0 0;background:#fff;width:var(--d)}
+  .dugmeler{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .dugmeler button{padding:13px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;
+    color:#fff;font:600 14px Inter;cursor:pointer}
+  .dugmeler button.dolu{background:#fff;color:var(--murekkep);border-color:#fff}
+  #calis.uyari .sure{animation:nabiz 1.6s ease-in-out infinite}
+  @keyframes nabiz{50%{opacity:.45}}
+  #calis.bitti .sure{font-size:clamp(44px,14vw,72px)}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <a class="geri" href="../index.html">← raziykya</a>
+  <h1>Ses ve renk tetikleyicili sayaç</h1>
+  <p class="giris">Zamanın aktığını görmeden çalışamıyorum. Günümü bloklara böldüm: her bloğun kendi rengi var,
+    biri bitince ses çalıyor ve ekranın rengi değişiyor. Saate bakmadan hangi işte olduğumu biliyorum.
+    Sen de kendi bloklarını yaz ve başlat.</p>
+
+  <div class="baslik">Hazır düzenler</div>
+  <div class="hazir" id="hazir"></div>
+
+  <div class="baslik">Senin blokların</div>
+  <div id="bloklar"></div>
+  <button class="kucuk" id="ekle">+ Blok ekle</button>
+  <p class="toplam" id="toplam"></p>
+
+  <div class="baslik">Ayarlar</div>
+  <label class="secenek"><input type="checkbox" id="uyar" checked> <span>Blok bitmeden 5 dakika önce yumuşak bir ses çalsın, sayı yanıp sönsün.</span></label>
+  <label class="secenek"><input type="checkbox" id="yari"> <span>Blok yarılanınca tek bir ses çalsın.</span></label>
+  <label class="secenek"><input type="checkbox" id="ekran" checked> <span>Sayaç açıkken ekran kararmasın (destekleyen telefonlarda).</span></label>
+
+  <button class="ana" id="basla">Başlat</button>
+  <p class="not">Hesap açman gerekmiyor. Blokların sadece bu cihazda, tarayıcında saklanıyor, bana ya da başka bir yere gitmiyor.
+    Sekmeyi kapatıp açsan da sayaç kaldığı yerden devam ediyor. Ses için telefonun sessizde olmamalı.</p>
+  <p class="not">Bloklarını nasıl bölmen gerektiğinden emin değilsen önce <a href="plan.html">karakterine göre plan</a> sayfasındaki soruları cevapla, sonucu buraya hazır gelir.</p>
+</div>
+
+<div id="calis" aria-live="polite">
+  <div class="ust"><span id="saat"></span><span id="sira"></span></div>
+  <div class="serit" id="serit"></div>
+  <div class="orta">
+    <div class="ad" id="ad"></div>
+    <div class="sure" id="sure"></div>
+    <div class="durum" id="durum"></div>
+    <div class="sonraki" id="sonraki"></div>
+  </div>
+  <div class="dugmeler">
+    <button id="mola">Mola</button>
+    <button id="atla">Sonraki</button>
+    <button id="bitir">Bitir</button>
+  </div>
+</div>
+
+<script>
+const RENKLER = ["#245E73","#9A5A22","#4B6B3A","#7A3B5C","#B5562F","#4A4E8C","#6B6B6B"];
+const HAZIR = {
+  "Benim günüm": [["Dil çalışması",180,0],["Tez",180,1],["İş geliştirme",60,2]],
+  "25 + 5 (dört tur)": [["Odak",25,0],["Mola",5,6],["Odak",25,0],["Mola",5,6],["Odak",25,0],["Mola",5,6],["Odak",25,0],["Uzun mola",20,2]],
+  "Yarım gün": [["Derin iş",90,3],["Mola",15,6],["Derin iş",90,3],["Küçük işler",45,4]],
+  "Akşam 3 iş": [["1. iş",20,0],["2. iş",20,1],["3. iş",20,2]]
+};
+const AYAR_ANAHTAR = "raziykya-sayac-ayar", DURUM_ANAHTAR = "raziykya-sayac-durum";
+const $ = s => document.getElementById(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let bloklar = [], durum = null, ses = null, kilit = null, sonIdx = -1, uyarildi = {}, yarilandi = {};
+
+/* ---------- kurulum ---------- */
+function hashtenOku(){
+  const m = location.hash.match(/b=([^&]+)/);
+  if(!m) return null;
+  try{
+    return decodeURIComponent(m[1]).split("|").map(p => {
+      const [ad, dk, r] = p.split("~");
+      return {ad: ad || "Blok", dk: Math.max(1, Math.min(600, parseInt(dk) || 25)), r: RENKLER[(parseInt(r)||0) % RENKLER.length]};
+    }).slice(0, 20);
+  }catch(e){ return null; }
+}
+function yukle(){
+  const h = hashtenOku();
+  if(h && h.length){ bloklar = h; history.replaceState(null, "", location.pathname); kaydetAyar(); return; }
+  try{ const a = JSON.parse(localStorage.getItem(AYAR_ANAHTAR)); if(a && a.bloklar && a.bloklar.length){ bloklar = a.bloklar;
+    ["uyar","yari","ekran"].forEach(k => { if(k in a) $(k).checked = a[k]; }); return; } }catch(e){}
+  hazirSec("Benim günüm");
+}
+function kaydetAyar(){
+  try{ localStorage.setItem(AYAR_ANAHTAR, JSON.stringify({bloklar, uyar:$("uyar").checked, yari:$("yari").checked, ekran:$("ekran").checked})); }catch(e){}
+}
+function hazirSec(ad){ bloklar = HAZIR[ad].map(([a,d,r]) => ({ad:a, dk:d, r:RENKLER[r]})); ciz(); kaydetAyar(); }
+
+function ciz(){
+  $("bloklar").innerHTML = bloklar.map((b,i) => `
+    <div class="blok" style="--r:${b.r}">
+      <input value="${esc(b.ad)}" data-i="${i}" data-k="ad" aria-label="Blok adı" maxlength="40">
+      <span><input type="number" min="1" max="600" value="${b.dk}" data-i="${i}" data-k="dk" aria-label="Dakika"></span>
+      <div class="renkler">${RENKLER.map(r => `<span style="background:${r}" class="${r===b.r?"secili":""}" data-i="${i}" data-r="${r}" title="Renk"></span>`).join("")}</div>
+      <button class="sil" data-sil="${i}" aria-label="Bloğu sil">×</button>
+    </div>`).join("");
+  const t = bloklar.reduce((a,b) => a + b.dk, 0);
+  $("toplam").textContent = `${bloklar.length} blok · toplam ${Math.floor(t/60) ? Math.floor(t/60) + " sa " : ""}${t%60 ? t%60 + " dk" : ""}`;
+}
+$("hazir").innerHTML = Object.keys(HAZIR).map(k => `<button data-h="${esc(k)}">${esc(k)}</button>`).join("");
+$("hazir").onclick = e => { if(e.target.dataset.h) hazirSec(e.target.dataset.h); };
+$("bloklar").oninput = e => {
+  const i = e.target.dataset.i, k = e.target.dataset.k; if(i == null || !k) return;
+  bloklar[i][k] = k === "dk" ? Math.max(1, Math.min(600, parseInt(e.target.value) || 1)) : e.target.value;
+  const t = bloklar.reduce((a,b) => a + b.dk, 0);
+  $("toplam").textContent = `${bloklar.length} blok · toplam ${Math.floor(t/60) ? Math.floor(t/60) + " sa " : ""}${t%60 ? t%60 + " dk" : ""}`;
+  kaydetAyar();
+};
+$("bloklar").onclick = e => {
+  if(e.target.dataset.r){ bloklar[e.target.dataset.i].r = e.target.dataset.r; ciz(); kaydetAyar(); }
+  if(e.target.dataset.sil != null && bloklar.length > 1){ bloklar.splice(e.target.dataset.sil, 1); ciz(); kaydetAyar(); }
+};
+$("ekle").onclick = () => { if(bloklar.length >= 20) return; bloklar.push({ad:"Yeni blok", dk:25, r:RENKLER[bloklar.length % RENKLER.length]}); ciz(); kaydetAyar(); };
+["uyar","yari","ekran"].forEach(k => $(k).onchange = kaydetAyar);
+
+/* ---------- ses ---------- */
+function sesAc(){ try{ ses = ses || new (window.AudioContext || window.webkitAudioContext)(); if(ses.state === "suspended") ses.resume(); }catch(e){} }
+function cal(kac, frekans, uzun){
+  if(!ses) return;
+  for(let n=0; n<kac; n++){
+    const t = ses.currentTime + n*0.38, o = ses.createOscillator(), g = ses.createGain();
+    o.type = "sine"; o.frequency.value = frekans; o.connect(g); g.connect(ses.destination);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (uzun ? 0.9 : 0.32)); o.start(t); o.stop(t + (uzun ? 0.95 : 0.35));
+  }
+  if(navigator.vibrate) navigator.vibrate(kac > 1 ? [200,120,200,120,200] : 150);
+}
+async function ekranAcik(){
+  if(!$("ekran").checked || !("wakeLock" in navigator)) return;
+  try{ kilit = await navigator.wakeLock.request("screen"); }catch(e){}
+}
+
+/* ---------- çalışma ---------- */
+const gecen = s => Math.max(0, (s.mola ? s.mola : Date.now()) - s.bas - s.molaMs + s.ofset);
+function nerede(ms){
+  let acc = 0;
+  for(let i=0; i<durum.bloklar.length; i++){ const l = durum.bloklar[i].dk*60000; if(ms < acc + l) return {i, ic: ms-acc, l}; acc += l; }
+  return {i: durum.bloklar.length, ic:0, l:0};
+}
+function kaydetDurum(){ try{ durum ? localStorage.setItem(DURUM_ANAHTAR, JSON.stringify(durum)) : localStorage.removeItem(DURUM_ANAHTAR); }catch(e){} }
+const fmt = ms => { const s = Math.ceil(ms/1000), h = Math.floor(s/3600), m = Math.floor(s%3600/60), sn = s%60;
+  return h ? `${h}:${String(m).padStart(2,"0")}:${String(sn).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(sn).padStart(2,"0")}`; };
+const saat = ms => new Date(ms).toLocaleTimeString("tr-TR", {hour:"2-digit", minute:"2-digit"});
+
+function tik(){
+  if(!durum) return;
+  const ms = gecen(durum), n = nerede(ms), B = durum.bloklar, bitti = n.i >= B.length;
+  if(sonIdx !== -1 && n.i !== sonIdx) cal(3, bitti ? 523 : 660, false);
+  sonIdx = n.i;
+  const b = B[Math.min(n.i, B.length-1)], kalan = bitti ? 0 : n.l - n.ic;
+  if(!bitti && durum.uyar && n.l > 10*60000 && kalan <= 5*60000 && !uyarildi[n.i]){ uyarildi[n.i] = 1; cal(1, 440, true); }
+  if(!bitti && durum.yari && n.ic >= n.l/2 && !yarilandi[n.i]){ yarilandi[n.i] = 1; cal(1, 587, false); }
+  document.body.style.setProperty("--renk", bitti ? "#2B2420" : b.r);
+  $("calis").style.background = bitti ? "#2B2420" : b.r;
+  $("calis").classList.toggle("uyari", !bitti && durum.uyar && n.l > 10*60000 && kalan <= 5*60000 && !durum.mola);
+  $("calis").classList.toggle("bitti", bitti);
+  $("ad").textContent = bitti ? "Bugünlük bitti" : b.ad;
+  $("sure").textContent = bitti ? "Tamam" : fmt(kalan);
+  $("durum").textContent = bitti ? "Bütün bloklar tamamlandı." : durum.mola ? "Moladasın. Süre duruyor." : `Bu blok ${saat(Date.now() + kalan)}'de bitiyor.`;
+  $("sonraki").textContent = !bitti && B[n.i+1] ? `Sırada: ${B[n.i+1].ad} · ${B[n.i+1].dk} dk` : "";
+  $("sira").textContent = bitti ? "" : `${n.i+1} / ${B.length}`;
+  $("saat").textContent = saat(Date.now());
+  $("serit").innerHTML = B.map((x,i) => `<i style="--g:${x.dk};--d:${i < n.i ? 100 : i === n.i && !bitti ? (n.ic/n.l*100).toFixed(1) : 0}%"><b></b></i>`).join("");
+  $("mola").textContent = durum.mola ? "Devam" : "Mola";
+  $("mola").classList.toggle("dolu", !!durum.mola);
+  $("mola").hidden = $("atla").hidden = bitti;
+  $("bitir").textContent = bitti ? "Kapat" : "Bitir";
+  document.title = bitti ? "Bitti | Sayaç" : `${fmt(kalan)} · ${b.ad}`;
+}
+function basla(devam){
+  sesAc(); ekranAcik();
+  if(!devam){
+    durum = {bloklar: bloklar.map(b => ({...b, ad: b.ad.trim() || "Blok"})), bas: Date.now(), mola: 0, molaMs: 0, ofset: 0,
+             uyar: $("uyar").checked, yari: $("yari").checked};
+    uyarildi = {}; yarilandi = {}; cal(1, 660, false);
+  }
+  sonIdx = -1; kaydetDurum();
+  document.body.classList.add("calisiyor"); tik();
+}
+$("basla").onclick = () => basla(false);
+$("mola").onclick = () => {
+  sesAc();
+  if(durum.mola){ durum.molaMs += Date.now() - durum.mola; durum.mola = 0; ekranAcik(); } else durum.mola = Date.now();
+  kaydetDurum(); tik();
+};
+$("atla").onclick = () => { const n = nerede(gecen(durum)); durum.ofset += n.l - n.ic + 1; kaydetDurum(); tik(); };
+let onay = 0;
+$("bitir").onclick = () => {
+  const bitti = nerede(gecen(durum)).i >= durum.bloklar.length;
+  if(!bitti && !onay){ onay = 1; $("bitir").textContent = "Emin misin?"; setTimeout(() => { onay = 0; tik(); }, 2500); return; }
+  onay = 0; durum = null; kaydetDurum(); document.body.classList.remove("calisiyor"); document.title = "Ses ve renk tetikleyicili sayaç | raziykya";
+  if(kilit){ kilit.release().catch(()=>{}); kilit = null; }
+};
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && durum){ ekranAcik(); tik(); } });
+
+yukle(); ciz();
+try{ const d = JSON.parse(localStorage.getItem(DURUM_ANAHTAR)); if(d && d.bloklar && Date.now() - d.bas < 24*3600000){ durum = d; basla(true); } }catch(e){}
+setInterval(tik, 500);
+</script>
+</body>
+</html>

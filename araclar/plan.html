@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karakterine göre plan | raziykya</title>
+<meta name="description" content="Kaç dakika oturabildiğine, en net saatine ve molaya nasıl döndüğüne göre gününü bloklara böl. Sonuç sayaçta hazır açılır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--zemin:#F4EDE3;--kart:#FFFBF5;--murekkep:#2B2420;--soluk:#7A6D63;--vurgu:#B5562F;--vurgu2:#5F6B4E;--cizgi:#E5D9CA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--zemin);color:var(--murekkep);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .sayfa{max-width:520px;margin:0 auto;padding:24px 18px 60px}
+  .geri{font-size:13px;color:var(--soluk);text-decoration:none}
+  h1{font:600 26px/1.2 Fraunces,serif;margin:14px 0 8px}
+  .giris{font:italic 16px/1.6 Fraunces,serif}
+  .soru{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;margin-top:12px}
+  .soru h3{font:600 15px/1.4 Inter;margin-bottom:10px}
+  .soru h3 span{color:var(--vurgu);margin-right:6px}
+  .secenekler{display:grid;gap:6px}
+  .secenekler label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--cizgi);border-radius:12px;cursor:pointer;font-size:14px}
+  .secenekler input{accent-color:var(--vurgu)}
+  .secenekler label:has(input:checked){border-color:var(--vurgu);background:#FBEFE6}
+  .isler input{width:100%;font:500 15px Inter;padding:10px 12px;border:1px solid var(--cizgi);border-radius:12px;background:#fff;margin-top:6px}
+  .ana{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:var(--murekkep);color:#fff;font:600 16px Inter;cursor:pointer;text-align:center;text-decoration:none}
+  .ana.ikincil{background:transparent;color:var(--murekkep);border:1px solid var(--murekkep);margin-top:10px}
+  .hata{color:var(--vurgu);font-size:13px;margin-top:10px;min-height:20px}
+  #sonuc{display:none;margin-top:26px}
+  #sonuc.acik{display:block}
+  .kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:16px}
+  .kutu h2{font:600 20px/1.3 Fraunces,serif;margin-bottom:8px}
+  .kutu p{font-size:14px;margin-top:8px}
+  .baslik{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin:22px 2px 10px}
+  .akis{display:grid;gap:6px}
+  .akis div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--kart);border:1px solid var(--cizgi);border-left:6px solid var(--r);font-size:14px}
+  .akis div span{color:var(--soluk);white-space:nowrap}
+  .kurallar{display:grid;gap:8px;font-size:14px}
+  .kurallar li{list-style:none;padding-left:18px;position:relative}
+  .kurallar li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--vurgu)}
+  .not{font-size:12.5px;color:var(--soluk);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <a class="geri" href="../index.html">← raziykya</a>
+  <h1>Karakterine göre plan</h1>
+  <p class="giris">Uzun süre aynı yerde oturamıyorum. Önüme 3 saatlik bir blok yazınca 25. dakikada kalkıyor,
+    sonra da kendime kızıyordum. Plan hep bana göre değil, olması gereken birine göre yazılmıştı.
+    Bloklarımı kendi oturma süreme göre bölünce iş yürüdü. Bu sayfa kendime sorduğum soruları soruyor,
+    cevaplarına göre bir gün düzeni çıkarıyor.</p>
+
+  <form id="form">
+    <div class="soru isler">
+      <h3><span>1</span>Bugün hangi işleri yürüteceksin? (En önemlisi en üstte)</h3>
+      <input name="is1" placeholder="Örnek: Tez" maxlength="30">
+      <input name="is2" placeholder="Örnek: İş başvurusu (boş bırakabilirsin)" maxlength="30">
+      <input name="is3" placeholder="Örnek: Okuma (boş bırakabilirsin)" maxlength="30">
+    </div>
+    <div class="soru"><h3><span>2</span>Bir işe bölünmeden kaç dakika oturabiliyorsun? Olmasını istediğini değil, gerçekte olanı seç.</h3>
+      <div class="secenekler">
+        <label><input type="radio" name="otur" value="15"> 15 dakika, sonra kalkıyorum</label>
+        <label><input type="radio" name="otur" value="25"> 25-30 dakika</label>
+        <label><input type="radio" name="otur" value="45"> 45 dakika civarı</label>
+        <label><input type="radio" name="otur" value="90"> Bir saatten fazla, dalınca kalkmıyorum</label>
+      </div></div>
+    <div class="soru"><h3><span>3</span>Molaya çıkınca geri dönmen nasıl oluyor?</h3>
+      <div class="secenekler">
+        <label><input type="radio" name="donus" value="kolay"> Kolay, süre bitince dönerim</label>
+        <label><input type="radio" name="donus" value="zor"> Zor, telefona dalıp kayboluyorum</label>
+      </div></div>
+    <div class="soru"><h3><span>4</span>Kafan en net hangi saatte çalışıyor?</h3>
+      <div class="secenekler">
+        <label><input type="radio" name="net" value="sabah"> Sabah</label>
+        <label><input type="radio" name="net" value="ogle"> Öğleden sonra</label>
+        <label><input type="radio" name="net" value="aksam"> Akşam ya da gece</label>
+      </div></div>
+    <div class="soru"><h3><span>5</span>Zamanın aktığını görmek sana ne yapıyor?</h3>
+      <div class="secenekler">
+        <label><input type="radio" name="gor" value="iyi"> Rahatlatıyor, görmezsem kayboluyorum</label>
+        <label><input type="radio" name="gor" value="kotu"> Geriyor, saati görünce kasılıyorum</label>
+      </div></div>
+    <div class="soru"><h3><span>6</span>Bugün bu işlere toplam ne kadar ayırabilirsin?</h3>
+      <div class="secenekler">
+        <label><input type="radio" name="toplam" value="120"> 2 saat</label>
+        <label><input type="radio" name="toplam" value="240"> 4 saat</label>
+        <label><input type="radio" name="toplam" value="360"> 6 saat</label>
+      </div></div>
+    <button class="ana" type="submit">Planımı çıkar</button>
+    <p class="hata" id="hata"></p>
+  </form>
+
+  <section id="sonuc">
+    <div class="kutu"><h2 id="s-baslik"></h2><p id="s-metin"></p></div>
+    <div class="baslik">Gün düzenin</div>
+    <div class="akis" id="s-akis"></div>
+    <p class="not" id="s-ozet"></p>
+    <div class="baslik">Bu düzenin kuralları</div>
+    <ul class="kurallar" id="s-kurallar"></ul>
+    <a class="ana" id="s-sayac" href="sayac.html">Bu planla sayacı aç</a>
+    <button class="ana ikincil" id="s-kopya" type="button">Planı metin olarak kopyala</button>
+    <p class="not">Bu bir psikoloji testi değil. Kendime sorduğum soruları sıraya koydum, kurallar da kendimde denediklerim.
+      Cevapların bu cihazdan çıkmıyor. Birkaç gün dene, uymayan bloğu sayaç sayfasında değiştir.</p>
+  </section>
+</div>
+
+<script>
+const RENK = ["#245E73","#9A5A22","#4B6B3A"], MOLA_R = 6, RENKLER = ["#245E73","#9A5A22","#4B6B3A","#7A3B5C","#B5562F","#4A4E8C","#6B6B6B"];
+const $ = s => document.getElementById(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let son = null;
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target), c = k => f.get(k);
+  const eksik = ["otur","donus","net","gor","toplam"].filter(k => !c(k));
+  if(eksik.length){ $("hata").textContent = "Bütün soruları cevaplarsan planı çıkarabilirim."; return; }
+  const isler = ["is1","is2","is3"].map(k => (c(k)||"").trim()).filter(Boolean);
+  if(!isler.length) isler.push("Ana iş");
+  $("hata").textContent = "";
+
+  const otur = +c("otur"), toplam = +c("toplam"), zor = c("donus") === "zor";
+  const mola = otur >= 90 ? 15 : otur >= 45 ? 10 : 5;
+  const kisaMola = zor ? Math.min(mola, 5) : mola;
+
+  // Toplam süreyi işlere paylaştır: ilk iş daha çok alır
+  const pay = isler.length === 1 ? [1] : isler.length === 2 ? [0.6, 0.4] : [0.5, 0.3, 0.2];
+  const oturumSayisi = isler.map((_, i) => Math.max(1, Math.round(toplam * pay[i] / (otur + kisaMola))));
+  const akis = [];
+  isler.forEach((ad, i) => {
+    for(let k = 0; k < oturumSayisi[i]; k++){
+      akis.push({ad: oturumSayisi[i] > 1 ? `${ad} (${k+1}/${oturumSayisi[i]})` : ad, dk: otur, r: i});
+      akis.push({ad: zor ? "Mola: ayakta, telefonsuz" : "Mola", dk: kisaMola, r: MOLA_R});
+    }
+  });
+  akis.pop();
+  const net = {sabah:"Sabah", ogle:"Öğleden sonra", aksam:"Akşam"}[c("net")];
+  const tip = otur <= 15 ? ["Kısa koşucu", `Senin için doğru blok 15 dakika. 3 saatlik planı ${Math.round(180/15)} küçük parçaya bölmek seni tembel yapmıyor, işi bitirtiyor.`]
+            : otur <= 25 ? ["Tur atan", "25 dakika senin doğal süren. Uzun blok yazdığında suçluluk biriktiriyorsun; turları sayarak gidince gün sonunda ne yaptığını görüyorsun."]
+            : otur <= 45 ? ["Orta mesafe", "45 dakikada ısınıp derine iniyorsun. Bloğu bundan kısa tutarsan tam açılırken kesersin, uzun tutarsan dikkat dağılmaya başlar."]
+            : ["Dalgıç", "Dalınca kalkmıyorsun; asıl riskin başlamak ve bırakmamak. Uzun blok sana uyar ama arada mutlaka kalk, yoksa ertesi gün aynı enerjiyi bulamazsın."];
+  const kurallar = [
+    `En önemli işin (${isler[0]}) ${net.toLowerCase()} saatine gelsin. O saati e-postaya ya da küçük işlere verme.`,
+    zor ? "Molada telefona dokunma: kalk, su iç, pencereye git. Molayı telefonda geçirince geri dönüş 5 dakika değil yarım saat sürüyor."
+        : `Molalar ${kisaMola} dakika. Süre bitince sayaç çalar, dönmek için kendini ikna etmen gerekmez.`,
+    c("gor") === "iyi" ? "Sayacı görebileceğin yere koy. Her bloğun rengi farklı olsun ki saate bakmadan hangi işte olduğunu bil."
+        : "Saati görmek seni geriyorsa sayacı ters çevir ya da ekranı kapat; sadece blok değişince çalan sesi duy.",
+    "Bir blok yarım kaldıysa sonrakini kaydırma, bir sonraki bloğa geç. Planı bozan, telafi etmeye çalışmak oluyor."
+  ];
+  son = akis;
+  $("s-baslik").textContent = tip[0];
+  $("s-metin").textContent = tip[1];
+  $("s-akis").innerHTML = akis.map(b => `<div style="--r:${RENKLER[b.r]}">${esc(b.ad)}<span>${b.dk} dk</span></div>`).join("");
+  const t = akis.reduce((a,b) => a + b.dk, 0), iss = akis.filter(b => b.r !== MOLA_R).reduce((a,b) => a + b.dk, 0);
+  $("s-ozet").textContent = `Toplam ${Math.floor(t/60)} sa ${t%60} dk, bunun ${iss} dakikası iş. Hepsi tek seferde değil, oturma süren kadar parçada.`;
+  $("s-kurallar").innerHTML = kurallar.map(k => `<li>${esc(k)}</li>`).join("");
+  $("s-sayac").href = "sayac.html#b=" + encodeURIComponent(akis.map(b => `${b.ad.replace(/[|~]/g," ")}~${b.dk}~${b.r}`).join("|"));
+  $("sonuc").classList.add("acik");
+  $("sonuc").scrollIntoView({behavior:"smooth"});
+};
+$("s-kopya").onclick = async () => {
+  if(!son) return;
+  const metin = "Karakterine göre planım\n" + son.map(b => `- ${b.ad}: ${b.dk} dk`).join("\n") + "\n(raziye1234.github.io/raziykya)";
+  try{ await navigator.clipboard.writeText(metin); $("s-kopya").textContent = "Kopyalandı"; }
+  catch(e){ $("s-kopya").textContent = "Kopyalanamadı, ekran görüntüsü alabilirsin"; }
+  setTimeout(() => $("s-kopya").textContent = "Planı metin olarak kopyala", 2500);
+};
+</script>
+</body>
+</html>

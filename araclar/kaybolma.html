@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaybolma: ilgi alanına göre ne okumalı, ne izlemeli | raziykya</title>
+<meta name="description" content="Her alanda yüzlerce kitap ve video var. Burada ilgi alanına göre sadece iki üç şey: önce bu, sonra bu, şimdilik bunu bırak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--zemin:#F4EDE3;--kart:#FFFBF5;--murekkep:#2B2420;--soluk:#7A6D63;--vurgu:#B5562F;--vurgu2:#5F6B4E;--cizgi:#E5D9CA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--zemin);color:var(--murekkep);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .sayfa{max-width:540px;margin:0 auto;padding:24px 18px 60px}
+  .geri{font-size:13px;color:var(--soluk);text-decoration:none}
+  h1{font:600 26px/1.2 Fraunces,serif;margin:14px 0 8px}
+  .giris{font:italic 16px/1.6 Fraunces,serif}
+  .baslik{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin:24px 2px 10px}
+  .alanlar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .alanlar button{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--cizgi);background:var(--kart);cursor:pointer;font:600 14px/1.3 Inter;color:var(--murekkep)}
+  .alanlar button span{display:block;font:400 12.5px/1.4 Inter;color:var(--soluk);margin-top:3px}
+  .alanlar button.secili{border-color:var(--vurgu);background:#FBEFE6}
+  #sonuc{margin-top:8px}
+  .adim{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .no{width:34px;height:34px;border-radius:50%;background:var(--murekkep);color:#fff;display:grid;place-items:center;font:600 14px Inter}
+  .adim.sonra .no{background:var(--vurgu2)}
+  .tur{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--vurgu)}
+  .adim h3{font:600 16px/1.35 Fraunces,serif;margin:2px 0}
+  .adim .kim{font-size:13px;color:var(--soluk)}
+  .adim p{font-size:14px;margin-top:6px}
+  .adim a{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--murekkep)}
+  .birak{border:1px dashed var(--soluk);border-radius:16px;padding:14px 16px;margin-top:14px}
+  .birak b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk)}
+  .birak p{font-size:14px;margin-top:6px}
+  .kural{background:var(--murekkep);color:#fff;border-radius:16px;padding:14px 16px;margin-top:14px;font:italic 15px/1.55 Fraunces,serif}
+  .not{font-size:12.5px;color:var(--soluk);margin-top:16px}
+  .bos{color:var(--soluk);font-size:14px;padding:6px 2px}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <a class="geri" href="../index.html">← raziykya</a>
+  <h1>Kaybolma</h1>
+  <p class="giris">Bir konuya ilgi duyunca yirmi kitap, elli video kaydediyordum ve hiçbirini bitirmiyordum.
+    Şimdi her alanda tek bir kitapla tek bir videodan başlıyorum. Birini bitirmeden ötekine geçmiyorum.
+    Alanını seç: önce ne okuyacağın, sonra ne izleyeceğin ve şimdilik neyi bırakacağın burada.</p>
+
+  <div class="baslik">Neyle ilgileniyorsun?</div>
+  <div class="alanlar" id="alanlar"></div>
+  <div id="sonuc"><p class="bos">Bir alan seç.</p></div>
+
+  <p class="not">Liste bilerek kısa. Videoları resmi kaynağından koydum. Her bağlantıyı 23.12.2026'da kontrol ettim; bir kurs ücretli olmuşsa ya da kaldırılmışsa bana yaz, değiştireyim.</p>
+</div>
+
+<script>
+const ALANLAR = {
+  odak: { ad:"Odak ve başlayamama", alt:"Erteliyorum, dağılıyorum",
+    adimlar:[
+      {tur:"Önce izle · 14 dk", ad:"Inside the mind of a master procrastinator", kim:"Tim Urban · TED",
+       neden:"Ertelemenin neden olduğunu güldürerek anlatıyor. Kendini suçlamayı bırakıp sistemi kurmaya geçmek için iyi bir başlangıç.",
+       link:"https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator"},
+      {tur:"Sonra oku", ad:"Atomik Alışkanlıklar", kim:"James Clear",
+       neden:"Tek bir yöntemini al: yeni işi zaten yaptığın bir işe bağla. Kahveni koyduktan sonra 10 dakika okumak gibi. Kitabın kalanını sonra okursun."},
+      {tur:"Hazır olunca", ad:"Pür Dikkat", kim:"Cal Newport",
+       neden:"Başlayabildikten sonra derinleşmek için. Takvime tek işlik bir blok koymayı öğretiyor."}
+    ],
+    birak:"Sabah rutini videoları ve verimlilik uygulaması karşılaştırmaları. İzlerken çalışıyormuş gibi hissettiriyorlar ama iş ilerlemiyor.",
+    kural:"Bu hafta tek şey: bir işi bir alışkanlığa bağla, 7 gün tekrar et. Sonra ikinci kitaba geç." },
+  ogrenme: { ad:"Öğrenmeyi öğrenmek", alt:"Dil, sınav, yeni bir beceri",
+    adimlar:[
+      {tur:"Önce izle · kurs", ad:"Learning How to Learn", kim:"Barbara Oakley, Terrence Sejnowski · Coursera",
+       neden:"Beynin nasıl öğrendiğini, neden ezberin uçup gittiğini, aralıklı tekrarı anlatıyor. Videoları kısa. Ücretsiz izleme seçeneği değişebiliyor, kayıt sayfasında kontrol et.",
+       link:"https://www.coursera.org/learn/learning-how-to-learn"},
+      {tur:"Sonra yap", ad:"Her denemeden sonra hata raporu", kim:"Benim yöntemim",
+       neden:"Yanlışlarını yazıp türlerine ayır: kelimeyi mi bilmedin, cümleyi mi çözemedin, soruyu mu yanlış okudun? Üç denemede hangi türün tekrarladığını görürsün, çalışman gereken yer orası."}
+    ],
+    birak:"Her gün yeni bir kaynak aramak. Elindeki tek kaynağı üç kez bitirmek, on kaynağa bir kez bakmaktan daha çok öğretiyor.",
+    kural:"Bu hafta tek şey: kursun ilk haftasını bitir, bir denemenin hatalarını türlerine ayır." },
+  otel: { ad:"Otelcilik ve misafir deneyimi", alt:"Otel, restoran, turizm",
+    adimlar:[
+      {tur:"Önce izle · 18 dk", ad:"The secret ingredients of great hospitality", kim:"Will Guidara · TED",
+       neden:"Lüks bir restoranda 2 dolarlık sosisli servis etmesinin hikayesi. Misafiri şaşırtan şeyin pahalı değil kişiye özel olduğunu gösteriyor.",
+       link:"https://www.ted.com/talks/will_guidara_the_secret_ingredients_of_great_hospitality"},
+      {tur:"Sonra oku", ad:"Unreasonable Hospitality", kim:"Will Guidara · İngilizce",
+       neden:"Konuşmanın kitabı. Her bölümden çalıştığın yere uygulayabileceğin bir şey çıkıyor."}
+    ],
+    birak:"Otel pazarlama taktikleri ve 'doluluğu artırmanın 10 yolu' listeleri. Önce misafire ne hissettirmek istediğini bil.",
+    kural:"Bu hafta tek şey: bir misafir için onun söylediği küçük bir şeyi hatırla ve ona göre bir jest yap." },
+  girisim: { ad:"Girişim kurmak", alt:"Fikrim var, nereden başlarım",
+    adimlar:[
+      {tur:"Önce oku", ad:"Yalın Girişim", kim:"Eric Ries",
+       neden:"Fikri büyütmeden önce küçük bir deneyle test etmeyi anlatıyor. İlk müşteri görüşmeni yapmadan ürün yapma."},
+      {tur:"Sonra izle · kurs", ad:"Startup School", kim:"Y Combinator · ücretsiz, İngilizce",
+       neden:"Fikir, ilk kullanıcı ve ekip üzerine kısa dersler. Hepsini izleme; o hafta takıldığın konunun dersini izle.",
+       link:"https://www.startupschool.org"},
+      {tur:"Hazır olunca", ad:"Sıfırdan Bire", kim:"Peter Thiel",
+       neden:"Fikrin kimsenin yapmadığı bir şey mi, yoksa var olanın kopyası mı? Bu soruyu sordurduğu için."}
+    ],
+    birak:"Kurucu röportajları ve 'nasıl milyon kazandım' videoları. İlham veriyorlar ama senin müşterini sana anlatmıyorlar.",
+    kural:"Bu hafta tek şey: fikrini anlatmadan, potansiyel bir müşteriye sorununu sor ve dinle." },
+  tez: { ad:"Tez ve akademik yazı", alt:"Yüksek lisans, makale",
+    adimlar:[
+      {tur:"Önce oku", ad:"Tez Nasıl Yazılır?", kim:"Umberto Eco · Can Yayınları",
+       neden:"Konu seçmekten kaynak kartlarına kadar. Bir kısmı bilgisayar öncesine ait ama konuyu daraltma ve çalışma planı bölümleri hâlâ en iyisi."},
+      {tur:"Sonra yap", ad:"Her gün aynı saatte 30 dakika yazmak", kim:"Basit bir kural",
+       neden:"İlham beklemek yerine takvime sabit bir blok koymak. Kötü yazsan da o 30 dakika doluyor, düzeltmesi sonra."}
+    ],
+    birak:"Kaynak toplamayı sonsuza kadar sürdürmek. Bir yerde dur, elindeki kaynaklarla ilk taslağı yaz; eksik olan taslakta görünür.",
+    kural:"Bu hafta tek şey: tez konunu tek cümleyle yaz ve danışmanına göster." }
+};
+const $ = s => document.getElementById(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$("alanlar").innerHTML = Object.entries(ALANLAR).map(([k,a]) => `<button data-k="${k}">${esc(a.ad)}<span>${esc(a.alt)}</span></button>`).join("");
+function goster(k){
+  const a = ALANLAR[k]; if(!a) return;
+  document.querySelectorAll("#alanlar button").forEach(b => b.classList.toggle("secili", b.dataset.k === k));
+  $("sonuc").innerHTML = `<div class="baslik">${esc(a.ad)}: sadece bunlar</div>` +
+    a.adimlar.map((x,i) => `<div class="adim ${i ? "sonra" : ""}"><div class="no">${i+1}</div><div>
+      <div class="tur">${esc(x.tur)}</div><h3>${esc(x.ad)}</h3><div class="kim">${esc(x.kim)}</div>
+      <p>${esc(x.neden)}</p>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">Aç →</a>` : ""}</div></div>`).join("") +
+    `<div class="birak"><b>Şimdilik bırak</b><p>${esc(a.birak)}</p></div><div class="kural">${esc(a.kural)}</div>`;
+  history.replaceState(null, "", "#" + k);
+}
+$("alanlar").onclick = e => { const b = e.target.closest("button"); if(b) goster(b.dataset.k); };
+if(location.hash) goster(location.hash.slice(1));
+</script>
+</body>
+</html>
