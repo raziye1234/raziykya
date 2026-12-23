@@ -83,6 +83,10 @@
   .kaynak{font-size:14px;color:var(--soluk);margin-top:16px;border-top:1px solid var(--cizgi);padding-top:10px}
   .kaynak a{color:var(--soluk)}
   .kapanis{margin-top:12px;font-size:15px}
+  .ornek-serit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .ornek-serit.acik{background:#E9ECDD;border:1px solid #CFD6BB;border-radius:12px;padding:10px 12px}
+  .ornek-serit.acik b{width:100%;font-size:15px}
+  a.dugme{text-decoration:none;display:inline-flex;align-items:center}
 
   /* araç parçaları */
   .arac{background:#fff;border:1px solid var(--cizgi);border-radius:14px;padding:14px;margin-top:6px}
@@ -421,6 +425,45 @@ const PROJELER = {
     kaynaklar:[]
   }
 };
+/* "Benimkini gör": araç benim gerçek kullanımımla dolu açılır. Ziyaretçinin kendi kaydına dokunmaz.
+   null olan projede düğme çıkmaz. */
+const ORNEKLER = {
+  "yorum-kiti":{ kisa:"Kaktüshan adıyla dolu hâlini gör.", baslik:"Örnek: Kaktüshan adıyla", not:"Yorum bağlantısının yerine senin bağlantın gelir.",
+    veri:{ otel:"Kaktüshan", isim:"Raziye" } },
+  "oda-hikayesi":{ kisa:"Kaktüshan mutfağındaki portakal ağacının hikâyesi.", baslik:"Benim örneğim: mutfaktaki portakal ağacı", not:"Kaktüshan'ın hikâye sayfasından, dört soruya bölünmüş hâli.",
+    veri:{ nesne:"Mutfaktaki portakal ağacı",
+      s1:"Kökleri Rum dönemine uzanıyor. Mutfağımızın tam ortasında duruyor.",
+      s2:"Bu ev çocukluğumuzun geçtiği ev. Beş kişilik ailemiz yıllarca dokuz odalı bu evde yaşadı.",
+      s3:"Oteli inşa ederken herkes \"Ağacı kesin, mutfağı genişletin\" dedi. Biz yeni ördüğümüz mutfak duvarlarını yıktık, mimariyi ağaca uydurduk.",
+      s4:"5 numaralı odanın terası ağacın gölgesine açılıyor. Orada serinlerken ağacın altındasın." } },
+  "gezi-rotasi":{ kisa:"Kaktüshan'ın kapısından başlayan üç halkalı rotam.", baslik:"Benim rotam: Kapıdan Sonrası, üç halka", not:"Temmuz 2026'da hazırladığım rota. Süreler otelin kapısından, yaklaşık. Misafir yarım gün ve deniz seçmiş gibi.",
+    veri:{ otel:"Kaktüshan", sure:"2", tercih:"deniz", duraklar:[
+      { ad:"Pazar ve Çatladıkapı", grup:"yuruyerek", tur:"ikisi", neden:"Sabah pazarında otların ve zeytinyağının kokusu; içindeki Çatladıkapı'dan yolculuğun ilk hediyesini seç.", saat:"Sabah", nasil:"Yürüyerek 2 dk" },
+      { ad:"Pazaryeri Camii, eski kilise", grup:"yuruyerek", tur:"tas", neden:"Alaçatı'nın iki ayrı hayatını tek taş binada görürsün.", saat:"Sabah, meydan sessizken", nasil:"Yürüyerek 3 dk" },
+      { ad:"Yel Değirmenleri", grup:"yuruyerek", tur:"tas", neden:"Kasabanın en eski işçileri, bugün manzaranın bekçisi.", saat:"Gün batımı", nasil:"Yürüyerek 4 dk" },
+      { ad:"Kemalpaşa Caddesi ve taş sokaklar", grup:"yuruyerek", tur:"tas", neden:"Begonvillerin altında galeriler, kahveler, el işi köşeler.", saat:"", nasil:"Yürüyerek 5 dk" },
+      { ad:"Hacımemiş Mahallesi", grup:"yuruyerek", tur:"tas", neden:"Kalabalığın bitip fısıltının başladığı yer: az turist, çok huzur.", saat:"Akşamüstü", nasil:"Yürüyerek 10 dk" },
+      { ad:"Alaçatı Limanı", grup:"on5", tur:"deniz", neden:"Sörfçüleri suyun üstünde izle; istersen bir ders al.", saat:"", nasil:"Araba 10 dk" },
+      { ad:"Ilıca Plajı", grup:"on5", tur:"deniz", neden:"Altın kum ve çok sığ deniz; çocuklar rahatça girer.", saat:"Sabah, kumsal boşken", nasil:"Araba ~15 dk" },
+      { ad:"Yıldızburnu", grup:"on5", tur:"deniz", neden:"Denizin altından sıcak su kaynıyor; kayaların arasında ılık yüzersin.", saat:"Serin bir sabah", nasil:"Araba ~17 dk" },
+      { ad:"Çeşme Kalesi", grup:"yarim", tur:"tas", neden:"Denize bakan surlarda yürü; içindeki müze denizci geçmişini anlatır.", saat:"", nasil:"Araba ~20 dk" },
+      { ad:"Çeşme Marina", grup:"yarim", tur:"deniz", neden:"Mavi beyaz evler, deniz kenarında bir tabak balık.", saat:"Gün batımı", nasil:"Araba ~20 dk" },
+      { ad:"Ildır, Erythrai Antik Kenti", grup:"yarim", tur:"tas", neden:"Antik İon kenti; tiyatrosuna tırman, taşların arasından denizi seyret.", saat:"Gün batımı", nasil:"Araba ~25 dk" }
+    ] },
+    sonra: el => el.querySelector("#rUret").click() },
+  "tez-projesi":{ kisa:"Tez kaynak listemden üç fiş.", baslik:"Benim fişlerim: tez kaynak listemden", not:"Künyeler kaynak listemden; bölüm eşleştirmesi henüz taslak.",
+    veri:[
+      { kunye:"Berk Albachten, Özlem (2012). Mavi Yolculuk (Blue Voyage): A Journey of Self-Discovery during the Early Decades of the Turkish Republic (1945-1969). Studies in Travel Writing, s. 427-439.", sayfa:"", alinti:"", yorum:"", bolum:"2.4" },
+      { kunye:"Sürgit, Büşra (2022). Reşat Nuri Güntekin'in Gezi Yazıları Ekseninde Anadolu'da Yol ve Yolculuk. Korkut Ata Türkiyat Araştırmaları Dergisi, 9, s. 383-402.", sayfa:"", alinti:"", yorum:"", bolum:"2.3" },
+      { kunye:"Kaya, Aysel; Yetgin, Duygu (2024). History of Blue Voyage. Journal of Tourism, Leisure and Hospitality, s. 109-114.", sayfa:"", alinti:"", yorum:"", bolum:"2.4" }
+    ] },
+  "sayac":{ link:"araclar/sayac.html#b=" + encodeURIComponent("Dil çalışması~180~0|Tez~180~1|İş geliştirme~60~2"), dugme:"Benim günümü gör",
+    not:"Kendi günüm üç blok: dil çalışması, tez, iş geliştirme." },
+  "plan":null,
+  "burs-projesi":null
+};
+const ORNEK_ANAHTAR = { yorum:"raziykya-yorum-kiti", oda:"raziykya-oda-hikayesi", rota:"raziykya-gezi-rotasi", tez:"raziykya-tez-fisleri", plan:"raziykya-plan-tek" };
+
 /* Eski adresler doğru karta gitsin */
 const TAKMA = { "burs-tablosu":"burs-projesi", "burs-bulmak":"burs-projesi", "oda-hikaye":"oda-hikayesi" };
 
@@ -436,8 +479,9 @@ const BEN_KIMIM = [
 /* ---------- çizim (buraya dokunmana gerek yok) ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const oku = (k, v) => { try{ const x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; }catch(e){ return v; } };
-const yaz = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const DEMO = {};
+const oku = (k, v) => { if(k in DEMO) return DEMO[k]; try{ const x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; }catch(e){ return v; } };
+const yaz = (k, v) => { if(k in DEMO){ DEMO[k] = v; return; } try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 const bugunSonu = s => new Date(s.length > 10 ? s : s + "T23:59:59");
 const gunKaldi = s => Math.ceil((bugunSonu(s) - new Date()) / 86400000);
 const acik = x => !x.son || bugunSonu(x.son) >= new Date();
@@ -672,7 +716,7 @@ ARACLAR.rota = el => {
   const g = id => el.querySelector(id);
   function liste(){
     g("#rListe").innerHTML = v.duraklar.map((d, i) => `<div class="kayit"><b>${esc(d.ad)}</b> · ${GRUP[d.grup]} · ${TUR[d.tur]}
-      <div class="kucuk">${esc(d.neden)} · ${esc(d.saat)} · ${esc(d.nasil)}</div>
+      <div class="kucuk">${[d.neden, d.saat, d.nasil].filter(Boolean).map(esc).join(" · ")}</div>
       <div class="dugmeler"><button class="dugme ikincil" data-sil="${i}">Sil</button></div></div>`).join("") || `<p class="kucuk">Henüz durak yok. Üç durak çıkarmak için en az üç durak ekle.</p>`;
     yaz(A, v);
   }
@@ -696,6 +740,10 @@ ARACLAR.rota = el => {
     g("#rKopya").onclick = e => kopyala(metin, e.target);
     g("#rYazdir").onclick = () => yazdir(g("#rMetin"), "A5");
   };
+  el.querySelectorAll("input[name=rSure], input[name=rTercih]").forEach(r => {
+    if((r.name === "rSure" && v.sure === r.value) || (r.name === "rTercih" && v.tercih === r.value)) r.checked = true;
+    r.onchange = () => { v.sure = el.querySelector("input[name=rSure]:checked").value; v.tercih = el.querySelector("input[name=rTercih]:checked").value; yaz(A, v); };
+  });
   liste();
 };
 
@@ -939,7 +987,21 @@ ARACLAR.plan = el => {
 };
 
 /* araçları kur */
-document.querySelectorAll(".arac[data-arac]").forEach(el => { const f = ARACLAR[el.dataset.arac]; if(f) f(el); });
+function kurArac(el, demo){
+  const tip = el.dataset.arac, id = el.dataset.proje, o = ORNEKLER[id], k = ORNEK_ANAHTAR[tip];
+  if(k){ if(demo && o && o.veri) DEMO[k] = JSON.parse(JSON.stringify(o.veri)); else delete DEMO[k]; }
+  let serit = "";
+  if(o && o.link) serit = `<div class="ornek-serit"><a class="dugme ikincil" href="${esc(o.link)}">${esc(o.dugme)}</a><span class="kucuk">${esc(o.not)}</span></div>`;
+  else if(o && demo) serit = `<div class="ornek-serit acik" role="status"><b>${esc(o.baslik)}</b><span class="kucuk">${esc(o.not)} Burada yazdıkların kaydedilmez.</span><button class="dugme" data-kendi>Kendiminkini yaz</button></div>`;
+  else if(o) serit = `<div class="ornek-serit"><button class="dugme ikincil" data-ornek>Benimkini gör</button><span class="kucuk">${esc(o.kisa)}</span></div>`;
+  el.innerHTML = serit + `<div class="arac-ic"></div>`;
+  const f = ARACLAR[tip]; if(f) f(el.querySelector(".arac-ic"));
+  if(demo && o && o.sonra) o.sonra(el);
+  const b1 = el.querySelector("[data-ornek]"), b2 = el.querySelector("[data-kendi]");
+  if(b1) b1.onclick = () => { kurArac(el, true); el.querySelector("[data-kendi]").focus(); };
+  if(b2) b2.onclick = () => { kurArac(el, false); const ilk = el.querySelector(".arac-ic input, .arac-ic textarea"); if(ilk) ilk.focus(); };
+}
+document.querySelectorAll(".arac[data-arac]").forEach(el => kurArac(el, false));
 /* yarım kalan sayaç: sayfa yenilenince geri gelsin */
 (() => { const s = oku(SAYAC.A, null); if(s && s.bas){ SAYAC.s = s; sayacEkranAc(); if(s.bitti) sayacSon(); } })();
 adrestenAc();
