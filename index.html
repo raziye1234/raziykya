@@ -53,8 +53,8 @@
   .satir p{font-size:14px;color:var(--soluk);margin-top:3px}
   .kalan{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:#fff;background:var(--vurgu);border-radius:999px;padding:2px 10px}
 
-  .sekmeler{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--cizgi);padding:5px;border-radius:999px;position:sticky;top:10px;z-index:3;margin-top:30px}
-  .sekmeler button{border:0;background:transparent;border-radius:999px;min-height:44px;padding:8px 4px;font:600 14px Inter;color:var(--soluk);cursor:pointer}
+  .sekmeler{display:flex;gap:4px;background:var(--cizgi);padding:5px;border-radius:999px;position:sticky;top:10px;z-index:3;margin-top:30px}
+  .sekmeler button{flex:1 1 auto;white-space:nowrap;border:0;background:transparent;border-radius:999px;min-height:44px;padding:8px 2px;font:600 14px Inter;color:var(--soluk);cursor:pointer}
   .sekmeler button[aria-selected="true"]{background:var(--kart);color:var(--murekkep);box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .bolum{display:none}
   .bolum.aktif{display:block}
@@ -276,6 +276,14 @@ const BOLUMLER = [
         not:"Yatırım, hibe değil. Çağrı takvimini bu sayfadan izle.",
         link:"https://www.tubitak.gov.tr/1812" }
     ],
+    okuduklarim:[],
+    cagri:{ baslik:"Denedin, bir yerde takıldın mı?", metin:"Bana yaz.", dugme:"Instagram'da yaz" }
+  },
+  {
+    id:"okuduklarim", ad:"Okuduklarım",
+    giris:"Okuduğum kitaplardan aldığım birer gözlem ve sana uyarlayabileceğin birer yöntem.",
+    projeler:[],
+    takip:[],
     okuduklarim:[
       { ad:"Atomik Alışkanlıklar · James Clear",
         not:"Gözlem: Seni değiştiren, her gün tekrar ettiğin küçük davranışlar. Yöntem: Yeni işi zaten yaptığın bir işe bağla. Kahveni koyduktan sonra 10 dakika okumak gibi." },
@@ -287,7 +295,7 @@ const BOLUMLER = [
         not:"Gözlem: Jüri, mentör ya da müşteri karşısında ne söylediğin kadar nasıl durduğun da okunuyor. Yöntem: Önemli bir görüşmeden önce üç satır yaz: ne istiyorum, karşımdaki ne istiyor, neyi söylemeyeceğim." }
     ],
     okuduklarimBaslik:"Okuduklarım",
-    cagri:{ baslik:"Denedin, bir yerde takıldın mı?", metin:"Bana yaz.", dugme:"Instagram'da yaz" }
+    cagri:{ baslik:"Sen ne okuyorsun?", metin:"Bana yaz, listeme bakayım.", dugme:"Instagram'da yaz" }
   }
 ];
 
@@ -576,8 +584,7 @@ $("#bolumler").innerHTML = BOLUMLER.map((b, i) => {
   const ok = (b.okuduklarim || []).filter(x => x.link !== "");
   return `<section class="bolum ${i ? "" : "aktif"}" id="bolum-${b.id}" role="tabpanel" aria-labelledby="sekme-${b.id}">
     <p class="bolum-giris">${esc(b.giris)}</p>
-    <div class="baslik">Projeler</div>
-    ${b.projeler.map(projeKart).join("")}
+    ${b.projeler.length ? `<div class="baslik">Projeler</div>${b.projeler.map(projeKart).join("")}` : ""}
     ${tk.length ? `<div class="baslik">Başvurulabilecekler</div><div class="liste">${tk.map(satir).join("")}</div>
       <p class="not">Tarihler ${KONTROL}'de resmi sayfalardan kontrol edildi. Başvurmadan önce resmi sayfaya bak.</p>` : ""}
     ${ok.length ? `<div class="baslik">${esc(b.okuduklarimBaslik || "Okuduklarım")}</div><div class="liste">${ok.map(satir).join("")}</div>` : ""}
