@@ -116,7 +116,7 @@ const HAZIR = {
 const AYAR_ANAHTAR = "raziykya-sayac-ayar", DURUM_ANAHTAR = "raziykya-sayac-durum";
 const $ = s => document.getElementById(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let bloklar = [], durum = null, ses = null, kilit = null, sonIdx = -1, uyarildi = {}, yarilandi = {};
+let hashGeldi = false, bloklar = [], durum = null, ses = null, kilit = null, sonIdx = -1, uyarildi = {}, yarilandi = {};
 
 /* ---------- kurulum ---------- */
 function hashtenOku(){
@@ -131,7 +131,7 @@ function hashtenOku(){
 }
 function yukle(){
   const h = hashtenOku();
-  if(h && h.length){ bloklar = h; history.replaceState(null, "", location.pathname); kaydetAyar(); return; }
+  if(h && h.length){ hashGeldi = true; bloklar = h; try{ localStorage.removeItem(DURUM_ANAHTAR); }catch(e){} history.replaceState(null, "", location.pathname); kaydetAyar(); return; }
   try{ const a = JSON.parse(localStorage.getItem(AYAR_ANAHTAR)); if(a && a.bloklar && a.bloklar.length){ bloklar = a.bloklar;
     ["uyar","yari","ekran"].forEach(k => { if(k in a) $(k).checked = a[k]; }); return; } }catch(e){}
   hazirSec("Benim günüm");
@@ -249,7 +249,7 @@ $("bitir").onclick = () => {
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && durum){ ekranAcik(); tik(); } });
 
 yukle(); ciz();
-try{ const d = JSON.parse(localStorage.getItem(DURUM_ANAHTAR)); if(d && d.bloklar && Date.now() - d.bas < 24*3600000){ durum = d; basla(true); } }catch(e){}
+try{ const d = JSON.parse(localStorage.getItem(DURUM_ANAHTAR)); if(!hashGeldi && d && d.bloklar && Date.now() - d.bas < 24*3600000){ durum = d; basla(true); } }catch(e){}
 setInterval(tik, 500);
 </script>
 </body>
