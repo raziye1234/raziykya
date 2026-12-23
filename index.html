@@ -83,6 +83,12 @@
   .kaynak{font-size:14px;color:var(--soluk);margin-top:16px;border-top:1px solid var(--cizgi);padding-top:10px}
   .kaynak a{color:var(--soluk)}
   .kapanis{margin-top:12px;font-size:15px}
+  .gunler{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+  .gun{min-height:44px;border-radius:10px;border:1px solid var(--cizgi);background:var(--kart);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:var(--soluk)}
+  .gun.var{background:var(--vurgu2);border-color:var(--vurgu2);color:#fff}
+  .gun.bugun{outline:2px solid var(--murekkep);outline-offset:1px}
+  .kelime-kart{border:1px solid var(--cizgi);border-radius:14px;background:var(--kart);padding:14px;margin-top:8px}
+  .kelime-kart .soz{font:600 20px Fraunces,serif}
   .ornek-serit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
   .ornek-serit.acik{background:#E9ECDD;border:1px solid #CFD6BB;border-radius:12px;padding:10px 12px}
   .ornek-serit.acik b{width:100%;font-size:15px}
@@ -269,8 +275,8 @@ const BOLUMLER = [
   },
   {
     id:"sistemler", ad:"Sistemler",
-    giris:"Uzun oturamayanlar için sayaç ve plan. Üyelik yok, hemen çalışır.",
-    projeler:["sayac", "plan"],
+    giris:"Uzun oturamayanlar için sayaç, plan ve günlük dil rutini. Üyelik yok, hemen çalışır.",
+    projeler:["sayac", "plan", "dil-rutini"],
     takip:[
       { ad:"TÜBİTAK 1812 BiGG Yatırım", tarih:"Çağrıya göre",
         not:"Yatırım, hibe değil. Çağrı takvimini bu sayfadan izle.",
@@ -430,6 +436,34 @@ const PROJELER = {
     arac:"plan", sonuc:"",
     ekLink:{ metin:"Gününü 6 soruyla bloklara bölen ayrıntılı sürüm", link:"araclar/plan.html" },
     kaynaklar:[]
+  },
+  "dil-rutini":{
+    ad:"Duolingo rutini: seriyi koru, kelimeyi kendi cümlene taşı", tur:"Araç", sure:"Günde 10 dakika",
+    alacagin:"Sabit saat, kötü gün kuralı, günde üç kelime ve tekrar kartları.",
+    sorun:"Uygulamada seri uzuyor ama ders bitince kelimeler orada kalıyor. Bir gün kaçınca da bütün düzen bırakılıyor.",
+    kimin:"Duolingo'yu açıp birkaç gün sonra bırakan ya da seriyi tutup kelimeyi konuşurken bulamayan.",
+    kurdum:[
+      "Saat ve \"neyden hemen sonra\" sorusuyla tek cümlelik kural",
+      "Kötü gün kuralı: o gün tek ders yeter",
+      "Günde üç kelimelik defter; kelime 1, 3, 7 ve 14 gün sonra tekrar kartı olarak geri gelir",
+      "Son 14 günün işareti ve seri sayısı",
+      "Pazar kontrolü: haftanın kelimeleriyle kendi üç cümlen"
+    ],
+    adimlar:[
+      "Kur: dilini, süreni, saatini ve hangi işin hemen ardından yapacağını yaz.",
+      "Başlat: oturumu sayaçla aç, Duolingo'da dersini yap.",
+      "İşaretle: bitince \"Bugün yaptım\"a bas, dersten üç kelime yaz.",
+      "Tekrarla: sırası gelen kartlara bak. Bildin mi, bilemedin mi, dürüst seç.",
+      "Cümle kur: pazar günü haftanın kelimeleriyle üç cümle yaz ve sesli oku."
+    ],
+    yapma:["Seriyi korumak için en kolay dersi tekrar tekrar yapma; kelime yazmıyorsan o gün öğrenmemiş say.", "Bir gün kaçtı diye bırakma. Ertesi gün tek dersle geri dön."],
+    dayanak:[
+      { metin:"96 kişi 12 hafta boyunca seçtikleri bir davranışı her gün aynı bağlamda, örneğin kahvaltıdan sonra yaptı. Bir günü kaçırmak alışkanlığın oluşmasını belirgin biçimde bozmadı.", ad:"Lally ve diğerleri, 2010 (BPS özeti)", url:"https://bps.org.uk/research-digest/how-form-habit" },
+      { metin:"184 makaledeki 317 deneyin toplu analizi: aynı süreyi tek seferde değil aralıklarla tekrar edenler kelimeyi daha iyi hatırlıyor.", ad:"Cepeda ve diğerleri, 2006", url:"https://digitalcommons.usf.edu/psy_facpub/1771/" }
+    ],
+    arac:"dil", sonuc:"",
+    ek:"Bu araç Duolingo'yla bağlantılı değil. Uygulamanın yanında tuttuğun bir defter.",
+    kaynaklar:[]
   }
 };
 /* "Benimkini gör": araç benim gerçek kullanımımla dolu açılır. Ziyaretçinin kendi kaydına dokunmaz.
@@ -467,9 +501,10 @@ const ORNEKLER = {
   "sayac":{ link:"araclar/sayac.html#b=" + encodeURIComponent("Dil çalışması~180~0|Tez~180~1|İş geliştirme~60~2"), dugme:"Benim günümü gör",
     not:"Kendi günüm üç blok: dil çalışması, tez, iş geliştirme." },
   "plan":null,
-  "burs-projesi":null
+  "burs-projesi":null,
+  "dil-rutini":null
 };
-const ORNEK_ANAHTAR = { yorum:"raziykya-yorum-kiti", oda:"raziykya-oda-hikayesi", rota:"raziykya-gezi-rotasi", tez:"raziykya-tez-fisleri", plan:"raziykya-plan-tek" };
+const ORNEK_ANAHTAR = { yorum:"raziykya-yorum-kiti", oda:"raziykya-oda-hikayesi", rota:"raziykya-gezi-rotasi", tez:"raziykya-tez-fisleri", plan:"raziykya-plan-tek", dil:"raziykya-dil-rutini" };
 
 /* Eski adresler doğru karta gitsin */
 const TAKMA = { "burs-tablosu":"burs-projesi", "burs-bulmak":"burs-projesi", "oda-hikaye":"oda-hikayesi" };
@@ -990,6 +1025,110 @@ ARACLAR.plan = el => {
     g("#hSonuc").textContent = `Oranın: ${f(oran)}. Tahmin ettiğinin ${f(oran)} katı sürüyor.` + (bug > 0 ? ` Bugünkü ${f(bug)} dakikalık tahminin aslında yaklaşık ${Math.round(bug * oran)} dakika.` : "");
   }
   el.querySelectorAll("[id^=h-]").forEach(i => i.oninput = hesap); hesap();
+};
+
+/* ---- Dil rutini ---- */
+ARACLAR.dil = el => {
+  const A = "raziykya-dil-rutini";
+  const v = oku(A, {});
+  v.gunler = v.gunler || {}; v.kelimeler = Array.isArray(v.kelimeler) ? v.kelimeler : []; v.cumleler = v.cumleler || "";
+  const ARALIK = [1, 3, 7, 14];
+  const gunAd = ["Pz","Pt","Sa","Ça","Pe","Cu","Ct"];
+  const tarih = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const ekle = (s, n) => { const d = new Date(s + "T12:00"); d.setDate(d.getDate() + n); return tarih(d); };
+  const bugun = () => tarih(new Date());
+  el.innerHTML = `
+    <div class="alan"><label for="d-dil">Hangi dili çalışıyorsun?</label><input id="d-dil" placeholder="İngilizce" value="${esc(v.dil || "")}"></div>
+    <div class="alan"><span class="et" id="d-dk-et">Günde kaç dakika?</span><div class="secenek" role="radiogroup" aria-labelledby="d-dk-et">
+      ${[5, 10, 15, 20].map(d => `<label><input type="radio" name="d-dk" value="${d}"${String(v.dk || 10) === String(d) ? " checked" : ""}> ${d} dk</label>`).join("")}</div></div>
+    <div class="iki"><div class="alan"><label for="d-saat">Saat</label><input id="d-saat" type="time" value="${esc(v.saat || "09:00")}"></div>
+      <div class="alan"><label for="d-bag">Hangi işin hemen ardından?</label><input id="d-bag" placeholder="Sabah kahvemi koyunca" value="${esc(v.bag || "")}"></div></div>
+    <div class="cikti" id="dKural" aria-live="polite"></div>
+    <div class="dugmeler"><button class="dugme ikincil" id="dKopya">Kuralı kopyala</button><button class="dugme ikincil" id="dSayac">Bugünkü oturumu sayaçla başlat</button></div>
+
+    <div class="alan" style="margin-top:18px"><span class="et">Bugün</span></div>
+    <div class="dugmeler" style="margin-top:0"><button class="dugme" id="dYaptim"></button></div>
+    <p class="kucuk" id="dSeri" aria-live="polite"></p>
+    <div class="gunler" id="dGunler" aria-label="Son 14 gün"></div>
+
+    <div class="alan" style="margin-top:18px"><span class="et">Dersten üç kelime</span><p class="kucuk">Kelime ve anlamı. Yarın, 3 gün, 7 gün ve 14 gün sonra kart olarak geri gelir.</p></div>
+    ${[0, 1, 2].map(i => `<div class="iki"><div class="alan"><label for="d-k${i}">${i + 1}. kelime</label><input id="d-k${i}" placeholder="${["borrow","although","nearby"][i]}"></div>
+      <div class="alan"><label for="d-a${i}">Anlamı</label><input id="d-a${i}" placeholder="${["ödünç almak","-e rağmen","yakında, yakınlarda"][i]}"></div></div>`).join("")}
+    <div class="dugmeler"><button class="dugme ikincil" id="dKelimeEkle">Kelimeleri ekle</button></div>
+
+    <div class="alan" style="margin-top:18px"><span class="et">Tekrar kartları</span></div>
+    <div id="dTekrar"></div>
+
+    <div class="alan" style="margin-top:18px"><span class="et">Pazar kontrolü</span><p class="kucuk">Bu haftanın kelimelerinden üçüyle kendi cümleni yaz, sonra sesli oku.</p></div>
+    <p class="kucuk" id="dHafta"></p>
+    <div class="alan"><label for="d-cumle">Cümlelerin</label><textarea id="d-cumle">${esc(v.cumleler)}</textarea></div>
+    <div class="dugmeler"><button class="dugme ikincil" id="dCsv">Kelime listemi indir (CSV)</button></div>
+    <p class="kucuk" style="margin-top:8px">Yazdıkların yalnız bu cihazda durur.</p>`;
+  const g = s => el.querySelector(s);
+  const dk = () => { const r = el.querySelector("input[name=d-dk]:checked"); return r ? +r.value : 10; };
+  function kaydet(){ v.dil = g("#d-dil").value.trim(); v.dk = dk(); v.saat = g("#d-saat").value; v.bag = g("#d-bag").value.trim(); v.cumleler = g("#d-cumle").value; yaz(A, v); }
+  function kural(){
+    const dil = v.dil || "[dil]", bag = v.bag || "[hangi işin ardından]";
+    return `${bag}, ${v.saat || "[saat]"} civarında, ${v.dk || 10} dakika ${dil}. Kötü günde tek ders yeter; seri bozulmasın.`;
+  }
+  function seri(){
+    let n = 0, d = bugun();
+    if(!v.gunler[d]) d = ekle(d, -1);
+    while(v.gunler[d]){ n++; d = ekle(d, -1); }
+    return n;
+  }
+  function ciz(){
+    g("#dKural").textContent = kural();
+    const b = bugun(), yapti = !!v.gunler[b];
+    g("#dYaptim").textContent = yapti ? "Bugün yapıldı. Geri al" : "Bugün yaptım";
+    g("#dYaptim").className = yapti ? "dugme ikincil" : "dugme";
+    const s = seri(), son14 = [...Array(14)].map((_, i) => ekle(b, i - 13));
+    const sayi = son14.filter(d => v.gunler[d]).length;
+    g("#dSeri").textContent = `Seri: ${s} gün · Son 14 günde ${sayi} gün.` + (!yapti && s ? " Bugün tek ders seriyi korur." : "");
+    g("#dGunler").innerHTML = son14.map(d => { const t = new Date(d + "T12:00");
+      return `<div class="gun${v.gunler[d] ? " var" : ""}${d === b ? " bugun" : ""}" title="${d}"><span>${gunAd[t.getDay()]}</span><span>${t.getDate()}</span></div>`; }).join("");
+    tekrarCiz();
+    const haftaBas = ekle(b, -((new Date().getDay() + 6) % 7));
+    const hafta = v.kelimeler.filter(k => k.t >= haftaBas).map(k => k.k);
+    g("#dHafta").textContent = hafta.length ? "Bu haftanın kelimeleri: " + hafta.join(", ") : "Bu hafta henüz kelime eklemedin.";
+  }
+  let goster = false;
+  function tekrarCiz(){
+    const b = bugun(), sira = v.kelimeler.filter(k => k.s < ARALIK.length && k.n <= b);
+    const kalan = v.kelimeler.filter(k => k.s < ARALIK.length && k.n > b).length;
+    if(!sira.length){ g("#dTekrar").innerHTML = `<p class="kucuk">${v.kelimeler.length ? `Bugün sırası gelen kart yok. Bekleyen ${kalan} kart var.` : "Kelime ekleyince kartların burada çıkar."}</p>`; return; }
+    const k = sira[0];
+    g("#dTekrar").innerHTML = `<p class="kucuk">Bugün ${sira.length} kart.</p><div class="kelime-kart"><div class="soz">${esc(k.k)}</div>
+      ${goster ? `<p style="margin-top:6px">${esc(k.a || "(anlam yazılmamış)")}</p><div class="dugmeler"><button class="dugme" data-bil="1">Bildim</button><button class="dugme ikincil" data-bil="0">Bilemedim</button></div>`
+               : `<div class="dugmeler"><button class="dugme ikincil" id="dGoster">Anlamını göster</button></div>`}</div>`;
+    const gb = g("#dGoster"); if(gb) gb.onclick = () => { goster = true; tekrarCiz(); const x = el.querySelector("[data-bil='1']"); if(x) x.focus(); };
+    el.querySelectorAll("[data-bil]").forEach(x => x.onclick = () => {
+      if(x.dataset.bil === "1"){ k.s++; k.n = k.s < ARALIK.length ? ekle(b, ARALIK[k.s]) : "bitti"; } else { k.s = 0; k.n = ekle(b, 1); }
+      goster = false; yaz(A, v); ciz();
+    });
+  }
+  el.addEventListener("input", e => { if(e.target.id && /^d-(dil|saat|bag|cumle)$/.test(e.target.id)){ kaydet(); g("#dKural").textContent = kural(); } });
+  el.addEventListener("change", e => { if(e.target.name === "d-dk"){ kaydet(); ciz(); } });
+  g("#dYaptim").onclick = () => { const b = bugun(); if(v.gunler[b]) delete v.gunler[b]; else v.gunler[b] = 1; yaz(A, v); ciz(); };
+  g("#dKelimeEkle").onclick = e => {
+    const b = bugun(); let n = 0;
+    [0, 1, 2].forEach(i => { const k = g("#d-k" + i).value.trim(), a = g("#d-a" + i).value.trim();
+      if(k){ v.kelimeler.push({ k, a, t:b, s:0, n:ekle(b, ARALIK[0]) }); g("#d-k" + i).value = ""; g("#d-a" + i).value = ""; n++; } });
+    if(!n){ g("#d-k0").focus(); return; }
+    yaz(A, v); ciz(); e.target.textContent = `${n} kelime eklendi`; setTimeout(() => e.target.textContent = "Kelimeleri ekle", 1600);
+  };
+  g("#dKopya").onclick = e => kopyala(kural(), e.target);
+  g("#dSayac").onclick = () => {
+    kaydet(); kartAc("sayac", true); if(ARACLAR._sayacKur) ARACLAR._sayacKur(v.dk || 10, `Duolingo: ${v.dil || "dil"} dersi`);
+    history.replaceState(null, "", "#sayac"); document.getElementById("sayac").scrollIntoView({block:"start"});
+  };
+  g("#dCsv").onclick = () => {
+    const q = s => `"${String(s).replace(/"/g, '""')}"`;
+    const satirlar = [["Kelime","Anlam","Eklendiği gün","Sonraki tekrar"].map(q).join(";")].concat(v.kelimeler.map(k => [k.k, k.a, k.t, k.n].map(q).join(";")));
+    const blob = new Blob(["\ufeff" + satirlar.join("\r\n")], { type:"text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "kelimelerim.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  ciz();
 };
 
 /* araçları kur */
