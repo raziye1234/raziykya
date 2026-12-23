@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-out yorum mesajı | raziykya</title>
+<meta name="description" content="Otelinin adıyla check-out günü misafire gönderilecek Türkçe ve İngilizce Google yorum mesajını hazırla. Personelin söyleyeceği cümle ve Google kuralları dahil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--zemin:#F4EDE3;--kart:#FFFBF5;--murekkep:#2B2420;--soluk:#7A6D63;--vurgu:#B5562F;--vurgu2:#5F6B4E;--cizgi:#E5D9CA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--zemin);color:var(--murekkep);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .sayfa{max-width:540px;margin:0 auto;padding:24px 18px 60px}
+  .geri{font-size:13px;color:var(--soluk);text-decoration:none}
+  h1{font:600 26px/1.2 Fraunces,serif;margin:14px 0 8px}
+  .giris{font:italic 16px/1.6 Fraunces,serif}
+  .baslik{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin:24px 2px 10px}
+  .kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+  .kutu label{font-size:13px;font-weight:600}
+  .kutu label small{display:block;font-weight:400;color:var(--soluk);font-size:12.5px}
+  .kutu input{font:500 15px Inter;padding:10px 12px;border:1px solid var(--cizgi);border-radius:10px;background:#fff;width:100%;color:inherit;margin-top:4px}
+  .mesaj{background:#fff;border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .mesaj .ust{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .mesaj b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--vurgu2)}
+  .mesaj pre{white-space:pre-wrap;font:15px/1.55 Inter;margin:0}
+  .mesaj mark{background:#FBEFE6;color:var(--vurgu);border-radius:4px;padding:0 3px}
+  .kopya{font:600 12.5px Inter;padding:6px 12px;border-radius:999px;border:1px solid var(--murekkep);background:var(--murekkep);color:#fff;cursor:pointer}
+  .adimlar{display:grid;gap:8px}
+  .adimlar li{list-style:none;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px;font-size:14px}
+  .adimlar li b{display:block;margin-bottom:3px}
+  .kural{border:1px dashed var(--vurgu);border-radius:16px;padding:14px 16px;font-size:14px;display:grid;gap:6px}
+  .not{font-size:12.5px;color:var(--soluk);margin-top:12px}
+  .not a{color:var(--murekkep)}
+  .uyari{color:var(--vurgu);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <a class="geri" href="../index.html">← raziykya</a>
+  <h1>Check-out yorum mesajı</h1>
+  <p class="giris">Ailemizin oteli Kaktüshan için kurduğum yorum sistemi iki küçük adımdan oluşuyor: personel çıkışta tek cümle söylüyor,
+    aynı gün misafire hazır mesaj gidiyor. Kimse ekstra bir şey hatırlamak zorunda kalmıyor. Aşağıya otelinin bilgilerini yaz, mesajın hazır olsun.</p>
+
+  <div class="baslik">Otelinin bilgileri</div>
+  <div class="kutu">
+    <label>Otelin adı<input id="otel" placeholder="ör. Deniz Butik Otel" maxlength="60"></label>
+    <label>Bulunduğu yer, "-dan/-den" ekiyle<small>Misafire "...güzel anılarla ayrılıyorsunuz" diye yazılacak. Ör. Alaçatı'dan, Göreme'den, Kaş'tan</small><input id="yerden" placeholder="ör. Alaçatı'dan" maxlength="40"></label>
+    <label>Yerin İngilizce yazılışı<input id="yer" placeholder="ör. Alaçatı" maxlength="40"></label>
+    <label>Google yorum linkin<small>Google işletme profilinde Yorumlar → "Daha fazla yorum al" ya da Google aramada "Yorum iste" düğmesi sana kısa bir link verir. Onu kopyalayıp buraya yapıştır.</small><input id="link" placeholder="https://g.page/r/..." maxlength="200"></label>
+    <p class="uyari" id="uyari"></p>
+  </div>
+
+  <div class="baslik">Check-out günü gidecek mesaj</div>
+  <div class="mesaj"><div class="ust"><b>Türkçe</b><button class="kopya" data-m="tr">Kopyala</button></div><pre id="tr"></pre></div>
+  <div class="mesaj"><div class="ust"><b>English</b><button class="kopya" data-m="en">Kopyala</button></div><pre id="en"></pre></div>
+
+  <div class="baslik">Personelin söyleyeceği cümle</div>
+  <div class="mesaj"><div class="ust"><b>Vedalaşırken</b><button class="kopya" data-m="soz">Kopyala</button></div><pre id="soz"></pre></div>
+
+  <div class="baslik">Nasıl kullanılır</div>
+  <ol class="adimlar">
+    <li><b>1. Kısayolu bir kere kur</b>WhatsApp Business'ta Ayarlar → İşletme araçları → Hızlı yanıtlar → +. Türkçe mesaja "yorum", İngilizcesine "review" kısayolunu ver. Normal WhatsApp kullanıyorsan iki mesajı kendine gönderip yıldızla.</li>
+    <li><b>2. Çıkışta söyle</b>Her misafire vedalaşırken yukarıdaki cümleyi söyle. Ezber gibi değil, kendi ağzınla.</li>
+    <li><b>3. Aynı gün gönder</b>Misafirle WhatsApp'tan yazıştıysanız sohbete / yaz, kısayolu seç, [Misafir adı] yerine adını yaz ve gönder. Yazışma yoksa bu adımı atla.</li>
+  </ol>
+
+  <div class="baslik">Google'ın kuralları</div>
+  <div class="kural">
+    <div>• Her misafire sorulur, sadece memnun görünenlere değil.</div>
+    <div>• Yorum karşılığında indirim, hediye ya da ikram teklif edilmez. Bu şekilde gelen yorumlar silinebiliyor.</div>
+    <div>• Mesajda ya da kartta "5 yıldız" istenmez, yıldız ima edilmez.</div>
+  </div>
+  <p class="not">Kaynak: <a href="https://support.google.com/business/answer/16816815" target="_blank" rel="noopener">Google: yorum istemek için link ya da QR oluşturma</a>.
+    Bilgilerin bu sayfadan dışarı gitmiyor.</p>
+  <p class="not">Resepsiyon masa kartı, oda kartları ve QR'lı baskı dosyası Kaktüshan'da kullandığım kitin parçası. O kısım yakında link sayfamda olacak.</p>
+</div>
+
+<script>
+const $ = s => document.getElementById(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ALAN = ["otel","yerden","yer","link"], ANAHTAR = "raziykya-yorum-mesaji";
+try{ const k = JSON.parse(localStorage.getItem(ANAHTAR)) || {}; ALAN.forEach(a => { if(k[a]) $(a).value = k[a]; }); }catch(e){}
+const metin = () => {
+  const v = a => $(a).value.trim(), otel = v("otel") || "[Otelin adı]", yerden = v("yerden") || "[Yer'den]", yer = v("yer") || "[Place]", link = v("link") || "[Google yorum linkin]";
+  return {
+    tr:`Merhaba [Misafir adı], bizi tercih ettiğiniz için teşekkür ederiz. Umarız ${yerden} güzel anılarla ayrılıyorsunuz.\n\nKonaklamanızı Google'da birkaç cümleyle anlatırsanız, kalacak yer arayan misafirler için çok değerli olur:\n${link}\n\nYolunuz yine düşerse kapımız açık.\n${otel}`,
+    en:`Hi [Guest name], thank you for staying with us. We hope you're leaving ${yer} with good memories.\n\nIf you have a minute, a few words on Google would mean a lot and help other travellers find us:\n${link}\n\nOur door is always open if you come back this way.\n${otel}`,
+    soz:`Bizi tercih ettiğiniz için teşekkürler. Konaklamanızı Google'da birkaç cümleyle anlatırsanız çok seviniriz. Size bugün WhatsApp'tan link gönderiyoruz.\n\nThank you for staying with us. If you have a minute, we'd love a few words on Google. We'll send you the link on WhatsApp today.`
+  };
+};
+const isaretle = s => esc(s).replace(/\[[^\]]+\]/g, m => `<mark>${m}</mark>`);
+function ciz(){
+  const m = metin(); ["tr","en","soz"].forEach(k => $(k).innerHTML = isaretle(m[k]));
+  const l = $("link").value.trim();
+  $("uyari").textContent = l && !/^https?:\/\//i.test(l) ? "Link https:// ile başlamalı. Google'ın verdiği linki aynen yapıştır." : "";
+  try{ localStorage.setItem(ANAHTAR, JSON.stringify(Object.fromEntries(ALAN.map(a => [a, $(a).value])))); }catch(e){}
+}
+ALAN.forEach(a => $(a).oninput = ciz);
+document.querySelectorAll(".kopya").forEach(b => b.onclick = async () => {
+  try{ await navigator.clipboard.writeText(metin()[b.dataset.m]); b.textContent = "Kopyalandı"; }
+  catch(e){ b.textContent = "Elle seç"; }
+  setTimeout(() => b.textContent = "Kopyala", 2000);
+});
+ciz();
+</script>
+</body>
+</html>

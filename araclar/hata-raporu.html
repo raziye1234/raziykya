@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okuma denemesi hata raporu | raziykya</title>
+<meta name="description" content="İngilizce okuma denemesindeki her yanlışı dört türden birine ayır. Hangi türün tekrarladığını gör, ona göre 30 dakikalık günlük çalışma planını al.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--zemin:#F4EDE3;--kart:#FFFBF5;--murekkep:#2B2420;--soluk:#7A6D63;--vurgu:#B5562F;--vurgu2:#5F6B4E;--cizgi:#E5D9CA;
+        --t1:#245E73;--t2:#B5562F;--t3:#7A3B5C;--t4:#9A5A22}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--zemin);color:var(--murekkep);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .sayfa{max-width:540px;margin:0 auto;padding:24px 18px 60px}
+  .geri{font-size:13px;color:var(--soluk);text-decoration:none}
+  h1{font:600 26px/1.2 Fraunces,serif;margin:14px 0 8px}
+  .giris{font:italic 16px/1.6 Fraunces,serif}
+  .baslik{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin:24px 2px 10px}
+  .turler{display:grid;gap:8px}
+  .tur{background:var(--kart);border:1px solid var(--cizgi);border-left:6px solid var(--r);border-radius:14px;padding:10px 14px;font-size:13.5px}
+  .tur b{display:block;font-size:14.5px}
+  .kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px}
+  .kutu input{font:500 15px Inter;padding:10px 12px;border:1px solid var(--cizgi);border-radius:10px;background:#fff;width:100%;color:inherit}
+  .iki{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .iki label{font-size:12px;color:var(--soluk)}
+  .ekle{display:grid;grid-template-columns:70px 1fr;gap:8px;margin-top:12px;align-items:start}
+  .dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .dugmeler button{padding:10px 6px;border-radius:10px;border:1px solid var(--r);background:#fff;color:var(--murekkep);font:600 12.5px/1.3 Inter;cursor:pointer;border-left:6px solid var(--r)}
+  .dugmeler button:active{transform:scale(.98)}
+  .not-alan{margin-top:8px}
+  .yanlislar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .yanlislar span{font-size:12.5px;padding:4px 10px;border-radius:999px;color:#fff;background:var(--r);cursor:pointer}
+  .ana{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:999px;background:var(--murekkep);color:#fff;font:600 15px Inter;cursor:pointer}
+  .ana:disabled{opacity:.4;cursor:default}
+  .sonuc{background:var(--murekkep);color:#fff;border-radius:16px;padding:16px;margin-top:14px}
+  .sonuc h2{font:600 20px/1.3 Fraunces,serif}
+  .sonuc p{font-size:14px;margin-top:8px;opacity:.92}
+  .cubuk{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px;background:rgba(255,255,255,.15)}
+  .plan{display:grid;gap:6px;margin-top:12px}
+  .plan div{display:grid;grid-template-columns:54px 1fr;gap:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:9px 12px;font-size:13.5px}
+  .plan b{font-variant-numeric:tabular-nums}
+  .gecmis{display:grid;gap:6px}
+  .gecmis div{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;font-size:13.5px}
+  .gecmis .cubuk{background:var(--cizgi);height:8px;margin-top:6px}
+  .gecmis .ust{display:flex;justify-content:space-between;gap:8px}
+  .gecmis button{border:0;background:none;color:var(--soluk);font-size:12px;cursor:pointer}
+  .defter{display:grid;gap:6px}
+  .defter div{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:8px 12px;font-size:13.5px}
+  .not{font-size:12.5px;color:var(--soluk);margin-top:12px}
+  .bos{color:var(--soluk);font-size:14px}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <a class="geri" href="../index.html">← raziykya</a>
+  <h1>Okuma denemesi hata raporu</h1>
+  <p class="giris">Denemelerde puanım düşük çıkınca "kelime bilgim yetersiz" diye düşünüyordum. Yanlışlarımı tek tek ayırınca
+    çoğunda kelimeyi bildiğim halde cevabın yazdığı cümleye hiç ulaşamadığımı gördüm. Sorun başka bir yerdeymiş.
+    Her deneme sonrası yanlışlarını bu dört türe ayır. Hangisi tekrar ediyorsa çalışman gereken yer orası.</p>
+
+  <div class="baslik">Dört hata türü</div>
+  <div class="turler" id="turler"></div>
+
+  <div class="baslik">Yeni deneme</div>
+  <div class="kutu">
+    <input id="ad" placeholder="Deneme adı (ör. 3. deneme)" maxlength="40">
+    <div class="iki">
+      <div><label for="toplam">Toplam soru</label><input id="toplam" type="number" min="1" max="200" value="40"></div>
+      <div><label for="dogru">Doğru sayın</label><input id="dogru" type="number" min="0" max="200" placeholder="ör. 18"></div>
+    </div>
+    <div class="ekle">
+      <input id="no" type="number" min="1" max="200" placeholder="Soru" aria-label="Soru numarası">
+      <div class="dugmeler" id="dugmeler"></div>
+    </div>
+    <input class="not-alan" id="eslesme" placeholder="İsteğe bağlı: soruda yazan → metinde yazan (ör. low → minimal)" maxlength="80">
+    <div class="yanlislar" id="yanlislar"></div>
+    <button class="ana" id="bitir" disabled>Raporu çıkar</button>
+  </div>
+  <div id="rapor"></div>
+
+  <div class="baslik">Önceki denemelerin</div>
+  <div class="gecmis" id="gecmis"></div>
+
+  <div class="baslik">Eşanlam defterin</div>
+  <div class="defter" id="defter"></div>
+
+  <p class="not">Her şey sadece bu cihazda, tarayıcında saklanıyor. Rapor bir sınav tahmini değil; yanlışlarının nereden geldiğini görmen için.</p>
+</div>
+
+<script>
+const TURLER = [
+  {k:"kelime", ad:"Kelimeyi bilmedim", r:"var(--t1)", ac:"Cümleyi buldun ama içindeki bir kelimeyi bilmediğin için anlamadın."},
+  {k:"yer", ad:"Cümleyi bulamadım", r:"var(--t2)", ac:"Cevabın yazdığı cümleye hiç ulaşamadın ya da cevabı başka bir yerden aldın. Çoğu zaman sorudaki ifade metinde başka kelimelerle yazılmıştır."},
+  {k:"yorum", ad:"Buldum, yanlış yorumladım", r:"var(--t3)", ac:"Doğru cümledeydin ama tek bir kelime anlamı değiştiriyordu (only, all, half gibi) ya da metinde olmayanı kendin tamamladın."},
+  {k:"sure", ad:"Süre yetmedi", r:"var(--t4)", ac:"Soruya hiç gelemedin, boş bıraktın ya da son dakikada salladın."}
+];
+const PLAN = {
+  kelime:{baslik:"Senin işin kelime", metin:"Yanlışlarının çoğu kelimeden. Ama yeni liste ezberleme; denemelerde karşına çıkan kelimeleri cümlesiyle çalış.",
+    adim:[["10 dk","Eşanlam defterindeki kelimeleri cümlesiyle sesli oku."],["15 dk","Kısa bir paragraf oku, bilmediğin en fazla 5 kelimeyi cümlesiyle deftere yaz."],["5 dk","Dünün 5 kelimesiyle kendi cümleni kur."]]},
+  yer:{baslik:"Senin işin cümleyi bulmak", metin:"Kelimeyi çoğu zaman biliyorsun ama cevabın yazdığı cümleye ulaşamıyorsun. Soru metindeki ifadeyi başka kelimelerle soruyor; sen sorudaki kelimeyi aynen arıyorsun.",
+    adim:[["10 dk","Bir denemenin sorularında, boşluğun ya da iddianın iki yanındaki kelimeyi işaretle ve her birinin 2 eşanlamını tahmin et."],["15 dk","Tek bir metin aç. Cevap verme, sadece her sorunun cevap cümlesini bul ve altını çiz."],["5 dk","Bulduğun eşleşmeleri (soruda → metinde) eşanlam defterine yaz."]]},
+  yorum:{baslik:"Senin işin doğru okumak", metin:"Doğru yere geliyorsun ama son adımda kayıyorsun. Ya tek bir kelimeyi kaçırıyorsun ya da metnin söylemediğini kendin tamamlıyorsun.",
+    adim:[["10 dk","10 iddiayı önce Türkçe tek cümleyle söyle, sonra metindeki cümleyle karşılaştır."],["15 dk","Cümlede iddiayı bozan tek kelimeyi ara: only, all, most, half, never. Varsa çiz."],["5 dk","Her soruya sor: \"Metin bunu söylüyor mu, ben mi tamamlıyorum?\""]]},
+  sure:{baslik:"Senin işin süre", metin:"Bildiğin soruya gelemeden süre bitiyor. Boş bıraktığın her soru kesin sıfır; tahmin en azından şans.",
+    adim:[["20 dk","Tek bir metni süreyle çöz. Bir soruda 1,5 dakikayı geçince işaretle ve geç."],["5 dk","Geçtiğin sorulara dön, hiçbirini boş bırakma."],["5 dk","Saatin nerede kaçtığını yaz: okumada mı, bir soruda takılınca mı?"]]}
+};
+const ANAHTAR = "raziykya-hata-raporu";
+const $ = s => document.getElementById(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let veri = {denemeler:[], defter:[]}, aktif = [];
+try{ veri = Object.assign(veri, JSON.parse(localStorage.getItem(ANAHTAR)) || {}); }catch(e){}
+const kaydet = () => { try{ localStorage.setItem(ANAHTAR, JSON.stringify(veri)); }catch(e){} };
+const tur = k => TURLER.find(t => t.k === k);
+
+$("turler").innerHTML = TURLER.map(t => `<div class="tur" style="--r:${t.r}"><b>${esc(t.ad)}</b>${esc(t.ac)}</div>`).join("");
+$("dugmeler").innerHTML = TURLER.map(t => `<button style="--r:${t.r}" data-k="${t.k}">${esc(t.ad)}</button>`).join("");
+
+function aktifCiz(){
+  $("yanlislar").innerHTML = aktif.map((y,i) => `<span style="--r:${tur(y.k).r}" data-i="${i}" title="Silmek için dokun">${y.no ? "S" + y.no + " · " : ""}${esc(tur(y.k).ad)} ×</span>`).join("");
+  $("bitir").disabled = !aktif.length;
+  $("bitir").textContent = aktif.length ? `Raporu çıkar (${aktif.length} yanlış)` : "Raporu çıkar";
+}
+$("dugmeler").onclick = e => {
+  const k = e.target.dataset.k; if(!k) return;
+  const es = $("eslesme").value.trim();
+  aktif.push({no: $("no").value || "", k, es});
+  if(es) veri.defter.unshift({es, k, t: Date.now()});
+  $("no").value = $("no").value ? +$("no").value + 1 : ""; $("eslesme").value = "";
+  kaydet(); aktifCiz(); defterCiz();
+};
+$("yanlislar").onclick = e => { const i = e.target.dataset.i; if(i != null){ aktif.splice(i,1); aktifCiz(); } };
+
+const say = l => TURLER.map(t => ({...t, n: l.filter(y => y.k === t.k).length}));
+const cubuk = (l) => { const s = say(l), top = l.length || 1;
+  return `<div class="cubuk">${s.map(t => t.n ? `<i style="width:${t.n/top*100}%;background:${t.r}" title="${esc(t.ad)}: ${t.n}"></i>` : "").join("")}</div>`; };
+
+function raporCiz(d){
+  const s = say(d.yanlis).sort((a,b) => b.n - a.n), ilk = s[0], p = PLAN[ilk.k];
+  const tekrar = veri.denemeler.length >= 2 && veri.denemeler.slice(0,3).every(x => say(x.yanlis).sort((a,b)=>b.n-a.n)[0].k === ilk.k);
+  $("rapor").innerHTML = `<div class="sonuc"><h2>${esc(p.baslik)}</h2>
+    <p>${esc(d.ad)}: ${d.dogru !== "" ? `${esc(d.dogru)}/${esc(d.toplam)} doğru, ` : ""}${d.yanlis.length} yanlış ayırdın. En çok: <b>${esc(ilk.ad)}</b> (${ilk.n}).
+    ${tekrar ? " Bu tür son denemelerinde de birinci sırada; tesadüf değil." : ""}</p>
+    ${cubuk(d.yanlis)}
+    <p>${esc(p.metin)}</p>
+    <div class="plan">${p.adim.map(a => `<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("")}</div>
+    <p>Bu 30 dakikayı bir sonraki denemeye kadar her gün yap. Sonra aynı raporu tekrar çıkar ve dağılım değişmiş mi bak.</p></div>`;
+  $("rapor").scrollIntoView({behavior:"smooth"});
+}
+$("bitir").onclick = () => {
+  const d = {ad: $("ad").value.trim() || `Deneme ${veri.denemeler.length + 1}`, toplam: $("toplam").value || "", dogru: $("dogru").value || "", yanlis: aktif, t: Date.now()};
+  veri.denemeler.unshift(d); kaydet(); raporCiz(d);
+  aktif = []; $("ad").value = ""; $("dogru").value = ""; $("no").value = ""; aktifCiz(); gecmisCiz();
+};
+function gecmisCiz(){
+  $("gecmis").innerHTML = veri.denemeler.length ? veri.denemeler.map((d,i) => `<div><div class="ust"><b>${esc(d.ad)}</b>
+    <span>${d.dogru !== "" ? esc(d.dogru) + "/" + esc(d.toplam) + " · " : ""}${d.yanlis.length} yanlış <button data-g="${i}">aç</button> <button data-s="${i}">sil</button></span></div>${cubuk(d.yanlis)}</div>`).join("")
+    : `<p class="bos">Henüz deneme yok.</p>`;
+}
+let silOnay = null;
+$("gecmis").onclick = e => {
+  if(e.target.dataset.g != null) raporCiz(veri.denemeler[e.target.dataset.g]);
+  const s = e.target.dataset.s; if(s == null) return;
+  if(silOnay !== s){ silOnay = s; e.target.textContent = "emin misin?"; return; }
+  veri.denemeler.splice(s,1); silOnay = null; kaydet(); gecmisCiz();
+};
+function defterCiz(){
+  $("defter").innerHTML = veri.defter.length ? veri.defter.slice(0,30).map(x => `<div>${esc(x.es)}</div>`).join("")
+    : `<p class="bos">Bir yanlışı kaydederken "soruda → metinde" eşleşmesini yazarsan burada birikir. Tekrar çalışacağın asıl liste bu.</p>`;
+}
+aktifCiz(); gecmisCiz(); defterCiz();
+</script>
+</body>
+</html>
