@@ -89,6 +89,15 @@
   .gun.bugun{outline:2px solid var(--murekkep);outline-offset:1px}
   .kelime-kart{border:1px solid var(--cizgi);border-radius:14px;background:var(--kart);padding:14px;margin-top:8px}
   .kelime-kart .soz{font:600 20px Fraunces,serif}
+  .kelimeler-dizi{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .kelimeler-dizi button{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--cizgi);background:var(--kart);font:500 16px Inter;color:var(--murekkep);cursor:pointer}
+  .kelimeler-dizi button.isaretli{background:var(--sari);border-color:var(--sari)}
+  .parca{border-left:3px solid var(--vurgu2);padding:6px 10px;margin-top:6px;background:var(--kart);border-radius:0 10px 10px 0;font-size:16px}
+  .parca.ana{border-left-color:var(--vurgu)}
+  .fark{line-height:2;font-size:16px}
+  .fark .dogru{color:var(--vurgu2);font-weight:600}
+  .fark .eksik{background:#F6DCCF;color:#8A3A1C;border-radius:6px;padding:1px 5px}
+  .fark .fazla{text-decoration:line-through;color:var(--soluk)}
   .ornek-serit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
   .ornek-serit.acik{background:#E9ECDD;border:1px solid #CFD6BB;border-radius:12px;padding:10px 12px}
   .ornek-serit.acik b{width:100%;font-size:15px}
@@ -276,7 +285,7 @@ const BOLUMLER = [
   {
     id:"sistemler", ad:"Sistemler",
     giris:"Uzun oturamayanlar için sayaç, plan ve günlük dil rutini. Üyelik yok, hemen çalışır.",
-    projeler:["sayac", "plan", "dil-rutini"],
+    projeler:["sayac", "plan", "dil-rutini", "okuma-dikte"],
     takip:[
       { ad:"TÜBİTAK 1812 BiGG Yatırım", tarih:"Çağrıya göre",
         not:"Yatırım, hibe değil. Çağrı takvimini bu sayfadan izle.",
@@ -464,6 +473,30 @@ const PROJELER = {
     arac:"dil", sonuc:"",
     ek:"Bu araç Duolingo'yla bağlantılı değil. Uygulamanın yanında tuttuğun bir defter.",
     kaynaklar:[]
+  },
+  "okuma-dikte":{
+    ad:"İngilizce paragraf: parçala, çevir, dinle, yaz", tur:"Araç", sure:"Paragraf başına 15 dakika",
+    alacagin:"Uzun cümleyi parçalara ayıran okuma ekranı ve kaçırdığın kelimeyi gösteren dikte.",
+    sorun:"İngilizce paragrafı okurken uzun cümlede kayboluyorum, çeviremiyorum. Dinlediğimi yazarken de hepsini yazamıyorum; neyi kaçırdığımı bilmiyorum.",
+    kimin:"Paragrafı kelime kelime çevirip anlamı kaçıran, dinlerken yazmaya yetişemeyen.",
+    kurdum:[
+      "Paragrafı cümlelere, cümleyi virgül ve bağlaçlardan parçalara ayıran ekran",
+      "Bilmediğin kelimeye dokununca işaretleme; işaretlediklerin Duolingo rutinindeki kelime defterine geçer",
+      "Her cümle için kendi çevirini yazdığın alan",
+      "Cümleyi telefonun sesiyle okuyan dikte: normal, yavaş ya da parça parça",
+      "Yazdığını cümleyle karşılaştırıp doğru, eksik ve fazla kelimeleri gösteren kontrol"
+    ],
+    adimlar:[
+      "Yapıştır: okuduğun paragrafı yapıştır, cümlelere böl.",
+      "İşaretle: bilmediğin kelimelere dokun, anlamını yaz.",
+      "Parçala: önce kırmızı çizgili ana cümle parçalarını çevir, sonra yeşil ek bilgileri bağla.",
+      "Dinle: aynı cümleyi bir kez yazmadan dinle, sonra yavaş dinleyip yaz.",
+      "Kontrol et: eksik kalan kelimeleri gör, o cümleyi parça parça dinleyip yeniden yaz."
+    ],
+    yapma:["Cümleyi soldan sağa kelime kelime çevirme. Önce kim ne yapıyor, onu bul.", "Dikteyi ilk dinlemede yazmaya çalışma. İlk dinleme yalnız anlamak için."],
+    arac:"okuma", sonuc:"",
+    ek:"Ses, telefonunun ya da bilgisayarının kendi İngilizce sesi. İnternete gönderilmez.",
+    kaynaklar:[]
   }
 };
 /* "Benimkini gör": araç benim gerçek kullanımımla dolu açılır. Ziyaretçinin kendi kaydına dokunmaz.
@@ -502,9 +535,10 @@ const ORNEKLER = {
     not:"Kendi günüm üç blok: dil çalışması, tez, iş geliştirme." },
   "plan":null,
   "burs-projesi":null,
-  "dil-rutini":null
+  "dil-rutini":null,
+  "okuma-dikte":null
 };
-const ORNEK_ANAHTAR = { yorum:"raziykya-yorum-kiti", oda:"raziykya-oda-hikayesi", rota:"raziykya-gezi-rotasi", tez:"raziykya-tez-fisleri", plan:"raziykya-plan-tek", dil:"raziykya-dil-rutini" };
+const ORNEK_ANAHTAR = { yorum:"raziykya-yorum-kiti", oda:"raziykya-oda-hikayesi", rota:"raziykya-gezi-rotasi", tez:"raziykya-tez-fisleri", plan:"raziykya-plan-tek", dil:"raziykya-dil-rutini", okuma:"raziykya-okuma-dikte" };
 
 /* Eski adresler doğru karta gitsin */
 const TAKMA = { "burs-tablosu":"burs-projesi", "burs-bulmak":"burs-projesi", "oda-hikaye":"oda-hikayesi" };
@@ -1128,6 +1162,118 @@ ARACLAR.dil = el => {
     const blob = new Blob(["\ufeff" + satirlar.join("\r\n")], { type:"text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "kelimelerim.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  ciz();
+};
+
+/* ---- Okuma ve dikte ---- */
+ARACLAR.okuma = el => {
+  const A = "raziykya-okuma-dikte";
+  const v = oku(A, {});
+  v.metin = v.metin || ""; v.i = v.i || 0; v.ceviri = v.ceviri || {}; v.isaret = v.isaret || {}; v.mod = v.mod || "oku"; v.hiz = v.hiz || "0.8";
+  const ORNEK = "The small hotel, which had been rebuilt after a fire, opened again in spring. Guests who arrive early can have breakfast in the garden, although the kitchen gets busy after nine. If you want a quiet table, ask the night before.";
+  const BAG = /\s+(?=(which|who|whom|whose|where|although|though|because|while|whereas|unless|if|when|so that|even though)\b)/i;
+  const YAN = /^(which|who|whom|whose|where|although|though|because|while|whereas|unless|if|when|so that|even though)\b/i;
+  const cumleler = () => (v.metin.replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g) || []).map(s => s.trim()).filter(Boolean);
+  const parcala = s => s.split(/\s*[,;:–]\s*/).flatMap(p => p.split(BAG).filter((x, j) => j % 2 === 0)).map(x => x.trim()).filter(Boolean);
+  const sozcuk = s => (s.toLowerCase().match(/[a-z0-9]+(?:['’][a-z]+)?/g) || []).map(w => w.replace("’", "'"));
+  el.innerHTML = `
+    <div class="alan"><label for="ok-metin">İngilizce paragrafın</label><textarea id="ok-metin" rows="5" placeholder="Okuduğun paragrafı buraya yapıştır.">${esc(v.metin)}</textarea></div>
+    <div class="dugmeler"><button class="dugme" id="okBol">Cümlelere böl</button><button class="dugme ikincil" id="okOrnek">Örnek paragrafla dene</button></div>
+    <div id="okIc"></div>
+    <p class="kucuk" style="margin-top:8px">Yazdıkların yalnız bu cihazda durur.</p>`;
+  const g = s => el.querySelector(s);
+  const ses = "speechSynthesis" in window;
+  function soyle(metin, hiz, sonra){
+    if(!ses) return; speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(metin); u.lang = "en-US"; u.rate = +hiz;
+    const vs = speechSynthesis.getVoices().filter(x => /^en[-_]/i.test(x.lang));
+    const sec = vs.find(x => /en[-_](US|GB)/i.test(x.lang)) || vs[0]; if(sec) u.voice = sec;
+    if(sonra) u.onend = sonra; speechSynthesis.speak(u);
+  }
+  function farkCiz(ref, yazilan){
+    const a = sozcuk(ref), b = sozcuk(yazilan), n = a.length, m = b.length;
+    const L = [...Array(n + 1)].map(() => new Array(m + 1).fill(0));
+    for(let i = n - 1; i >= 0; i--) for(let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const out = [], eksik = []; let i = 0, j = 0;
+    while(i < n || j < m){
+      if(i < n && j < m && a[i] === b[j]){ out.push(`<span class="dogru">${esc(a[i])}</span>`); i++; j++; }
+      else if(j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])){ out.push(`<span class="fazla">${esc(b[j])}</span>`); j++; }
+      else { out.push(`<span class="eksik">${esc(a[i])}</span>`); eksik.push(a[i]); i++; }
+    }
+    return { html: out.join(" "), dogru: L[0][0], toplam: n, eksik };
+  }
+  function defterEkle(liste, btn){
+    if(!liste.length) return;
+    const D = "raziykya-dil-rutini", d = oku(D, {}); d.kelimeler = Array.isArray(d.kelimeler) ? d.kelimeler : []; d.gunler = d.gunler || {};
+    const now = new Date(), tarih = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+    const yarin = new Date(now); yarin.setDate(yarin.getDate() + 1);
+    const var_ = new Set(d.kelimeler.map(k => k.k.toLowerCase())); let n = 0;
+    liste.forEach(({k, a}) => { if(!var_.has(k.toLowerCase())){ d.kelimeler.push({ k, a:a || "", t:tarih(now), s:0, n:tarih(yarin) }); var_.add(k.toLowerCase()); n++; } });
+    yaz(D, d);
+    const de = document.querySelector('.arac[data-arac="dil"]'); if(de) kurArac(de, false);
+    btn.textContent = n ? `${n} kelime defterine geçti` : "Bunlar zaten defterinde"; setTimeout(() => btn.textContent = "Kelime defterime ekle", 1800);
+  }
+  function ciz(){
+    const C = cumleler();
+    if(!C.length){ g("#okIc").innerHTML = ""; return; }
+    if(v.i >= C.length) v.i = C.length - 1;
+    const s = C[v.i], P = parcala(s), anahtar = s.slice(0, 60);
+    const isaret = v.isaret[anahtar] || {};
+    const kelimeler = s.split(/\s+/);
+    g("#okIc").innerHTML = `
+      <div class="secenek" role="radiogroup" aria-label="Çalışma biçimi" style="margin-top:14px">
+        <label><input type="radio" name="ok-mod" value="oku"${v.mod === "oku" ? " checked" : ""}> Oku ve çevir</label>
+        <label><input type="radio" name="ok-mod" value="dinle"${v.mod === "dinle" ? " checked" : ""}> Dinle ve yaz</label></div>
+      <p class="kucuk" style="margin-top:8px">${v.i + 1}. cümle / ${C.length}</p>
+      ${v.mod === "oku" ? `
+        <div class="alan"><span class="et">1. Bilmediğin kelimeye dokun</span><div class="kelimeler-dizi">${kelimeler.map((w, j) => { const temiz = w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
+          return temiz ? `<button data-w="${esc(temiz)}" class="${isaret[temiz.toLowerCase()] !== undefined ? "isaretli" : ""}" aria-pressed="${isaret[temiz.toLowerCase()] !== undefined}">${esc(w)}</button>` : ""; }).join("")}</div></div>
+        ${Object.keys(isaret).length ? `<div class="alan"><span class="et">Anlamlarını yaz</span>${Object.keys(isaret).map(k => `<div class="alan"><label for="ok-a-${esc(k)}">${esc(k)}</label><input id="ok-a-${esc(k)}" data-anlam="${esc(k)}" value="${esc(isaret[k])}"></div>`).join("")}
+          <div class="dugmeler"><button class="dugme ikincil" id="okDefter">Kelime defterime ekle</button></div></div>` : ""}
+        <div class="alan"><span class="et">2. Parçalar</span><p class="kucuk">Kırmızı çizgililer ana cümlenin parçaları: kim, ne yapıyor? Önce onları birleştirip çevir. Yeşiller which, who, although gibi bir bağlaçla başlayan ek bilgi; sonra ekle. Ayırma kabadır, parçayı bir sonrakiyle birlikte de okuyabilirsin.</p>
+          ${P.map(p => `<div class="parca${YAN.test(p) ? "" : " ana"}">${esc(p)}</div>`).join("")}</div>
+        <div class="alan"><label for="ok-cev">3. Senin çevirin</label><textarea id="ok-cev">${esc(v.ceviri[anahtar] || "")}</textarea></div>`
+      : `
+        ${ses ? `<div class="alan"><span class="et">Hız</span><div class="secenek">${[["0.6","Yavaş"],["0.8","Orta"],["1","Normal"]].map(([h, l]) => `<label><input type="radio" name="ok-hiz" value="${h}"${v.hiz === h ? " checked" : ""}> ${l}</label>`).join("")}</div></div>
+          <div class="dugmeler"><button class="dugme" id="okDinle">Dinle</button><button class="dugme ikincil" id="okParca">Parça parça dinle</button></div>
+          <p class="kucuk">İlk dinlemede yazma, yalnız anla. İkincide isim ve fiilleri yaz, üçüncüde boşlukları doldur.</p>`
+              : `<p class="uyari">Bu tarayıcı sesli okumayı desteklemiyor. Başka bir tarayıcıda dene.</p>`}
+        <div class="alan"><label for="ok-yaz">Duyduğunu yaz</label><textarea id="ok-yaz" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></div>
+        <div class="dugmeler"><button class="dugme" id="okKontrol">Kontrol et</button><button class="dugme ikincil" id="okGoster">Cümleyi göster</button></div>
+        <div id="okSonuc" aria-live="polite"></div>`}
+      <div class="dugmeler"><button class="dugme ikincil" id="okOnce"${v.i ? "" : " disabled"}>Önceki cümle</button><button class="dugme ikincil" id="okSonra"${v.i < C.length - 1 ? "" : " disabled"}>Sonraki cümle</button></div>`;
+    el.querySelectorAll("input[name=ok-mod]").forEach(r => r.onchange = () => { v.mod = r.value; yaz(A, v); if(ses) speechSynthesis.cancel(); ciz(); });
+    g("#okOnce").onclick = () => { v.i--; yaz(A, v); ciz(); };
+    g("#okSonra").onclick = () => { v.i++; yaz(A, v); ciz(); };
+    if(v.mod === "oku"){
+      el.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
+        const k = b.dataset.w.toLowerCase(); const x = v.isaret[anahtar] = v.isaret[anahtar] || {};
+        if(x[k] !== undefined) delete x[k]; else x[k] = ""; yaz(A, v); ciz();
+        const yeni = el.querySelector(`[data-w="${CSS.escape(b.dataset.w)}"]`); if(yeni) yeni.focus();
+      });
+      el.querySelectorAll("[data-anlam]").forEach(i => i.oninput = () => { v.isaret[anahtar][i.dataset.anlam] = i.value; yaz(A, v); });
+      const db = g("#okDefter"); if(db) db.onclick = e => defterEkle(Object.entries(v.isaret[anahtar] || {}).map(([k, a]) => ({k, a})), e.target);
+      g("#ok-cev").oninput = e => { v.ceviri[anahtar] = e.target.value; yaz(A, v); };
+    } else {
+      el.querySelectorAll("input[name=ok-hiz]").forEach(r => r.onchange = () => { v.hiz = r.value; yaz(A, v); });
+      if(ses){
+        g("#okDinle").onclick = () => soyle(s, v.hiz);
+        g("#okParca").onclick = () => { let j = 0; const sira = () => { if(j < P.length){ const p = P[j++]; soyle(p, Math.min(+v.hiz, 0.8), () => setTimeout(sira, 1200)); } }; sira(); };
+      }
+      g("#okGoster").onclick = e => { g("#okSonuc").innerHTML = `<div class="cikti" style="margin-top:8px">${esc(s)}</div>`; };
+      g("#okKontrol").onclick = () => {
+        const yz = g("#ok-yaz").value.trim(); if(!yz){ g("#ok-yaz").focus(); return; }
+        const r = farkCiz(s, yz);
+        g("#okSonuc").innerHTML = `<p style="margin-top:10px"><b>${r.dogru} / ${r.toplam} kelime doğru.</b>${r.eksik.length ? " Kırmızılar kaçırdıkların, üstü çizililer cümlede yok." : " Hepsini yakaladın."}</p>
+          <div class="fark">${r.html}</div>
+          ${r.eksik.length ? `<div class="dugmeler"><button class="dugme ikincil" id="okEksikDefter">Kaçırdıklarımı defterime ekle</button></div>` : ""}`;
+        const eb = g("#okEksikDefter"); if(eb) eb.onclick = e => { defterEkle([...new Set(r.eksik)].map(k => ({k, a:""})), e.target); setTimeout(() => e.target.textContent = "Kaçırdıklarımı defterime ekle", 1900); };
+      };
+    }
+  }
+  g("#okBol").onclick = () => { v.metin = g("#ok-metin").value; v.i = 0; yaz(A, v); ciz(); if(!cumleler().length) g("#ok-metin").focus(); };
+  g("#okOrnek").onclick = () => { g("#ok-metin").value = ORNEK; v.metin = ORNEK; v.i = 0; yaz(A, v); ciz(); };
+  if(ses && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = () => {};
   ciz();
 };
 
