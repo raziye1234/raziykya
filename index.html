@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raziye Kaya | Otel, tez ve düzen projelerim</title>
-<meta name="description" content="Otelde, tezde ve kendi düzenimde denediğim yöntemler: yorum toplama, oda hikâyesi, gezi rotası, burs tablosu, kaynak fişi, sayaç ve plan. Al, kendine uyarla.">
+<meta name="description" content="Burslar ve son tarihleri, odaklanma kitapları, ücretsiz eğitimler ve otel, tez, düzen sistemlerimin PDF kurulum kitleri. Ara, bul, indir, kendin kur.">
 <meta property="og:title" content="Raziye Kaya | Otel, tez ve düzen projelerim">
 <meta property="og:description" content="Otelde, tezde ve kendi düzenimde denediğim yöntemler. Şablonunu al, kendine uyarla.">
 <meta property="og:type" content="website">
@@ -53,8 +53,9 @@
   .satir p{font-size:14px;color:var(--soluk);margin-top:3px}
   .kalan{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:#fff;background:var(--vurgu);border-radius:999px;padding:2px 10px}
 
-  .sekmeler{display:flex;gap:4px;background:var(--cizgi);padding:5px;border-radius:999px;position:sticky;top:10px;z-index:3;margin-top:30px}
-  .sekmeler button{flex:1 1 auto;white-space:nowrap;border:0;background:transparent;border-radius:999px;min-height:44px;padding:8px 2px;font:600 14px Inter;color:var(--soluk);cursor:pointer}
+  .sekmeler{display:flex;gap:4px;background:var(--cizgi);padding:5px;border-radius:999px;position:sticky;top:10px;z-index:3;margin-top:30px;overflow-x:auto;scrollbar-width:none}
+  .sekmeler::-webkit-scrollbar{display:none}
+  .sekmeler button{flex:1 0 auto;white-space:nowrap;padding-left:10px!important;padding-right:10px!important;border:0;background:transparent;border-radius:999px;min-height:44px;padding:8px 2px;font:600 14px Inter;color:var(--soluk);cursor:pointer}
   .sekmeler button[aria-selected="true"]{background:var(--kart);color:var(--murekkep);box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .bolum{display:none}
   .bolum.aktif{display:block}
@@ -166,6 +167,53 @@
   #sayacEkran.bitti .son{display:block}
   #sayacEkran .son h2{font:600 30px/1.2 Fraunces,serif}
 
+  /* arama */
+  .ara{margin-top:22px}
+  .ara label{display:block;font:600 14px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--soluk);margin:0 2px 8px}
+  .ara input{width:100%;min-height:52px;font-size:16px;padding:12px 16px;border:1px solid var(--cizgi);border-radius:16px;background:var(--kart)}
+  .ara input:focus{border-color:var(--vurgu);outline:none;box-shadow:0 0 0 3px #F1D9CC}
+  .sonuclar{display:grid;gap:6px;margin-top:8px}
+  .sonuclar:empty{display:none}
+  .sonuc-s{display:block;width:100%;text-align:left;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;cursor:pointer;text-decoration:none}
+  .sonuc-s:hover{border-color:var(--vurgu)}
+  .sonuc-s em{font-style:normal;font-size:14px;font-weight:600;color:var(--vurgu2);display:block}
+  .sonuc-s b{font:600 15px/1.35 Inter;display:block}
+  .sonuc-s span{font-size:14px;color:var(--soluk)}
+  .yollar.cift{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .yollar.cift .yol{min-width:0;padding:13px 12px;overflow-wrap:break-word}
+  .yollar.cift .yol:not(:first-child) b{font-size:15px}
+  .yollar.cift .yol:first-child{grid-column:1 / -1}
+  .baslik,.kaynak-kart,.proje{scroll-margin-top:80px}
+  .kaynak-kart[hidden]{display:none}
+  .vurgula{animation:vur 1.6s ease}
+  @keyframes vur{0%{box-shadow:0 0 0 4px var(--sari)}100%{box-shadow:0 0 0 0 transparent}}
+
+  /* filtre */
+  .filtre{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+  .filtre button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart);font:600 14px Inter;color:var(--soluk);cursor:pointer}
+  .filtre button[aria-pressed="true"]{background:var(--murekkep);border-color:var(--murekkep);color:#fff}
+  .etiket{display:inline-block;font-size:14px;font-weight:600;color:var(--vurgu2);margin-bottom:2px}
+
+  /* kendin kur */
+  .kit{display:flex;gap:10px;align-items:center;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:12px 14px}
+  .kit .bilgi{flex:1;min-width:0}
+  .kit h4{font:600 15px/1.35 Inter}
+  .kit p{font-size:14px;color:var(--soluk);margin-top:2px}
+  .kit .dugme{text-decoration:none;display:inline-flex;align-items:center;flex:none;padding:10px 14px}
+  .pdf-serit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FBEFE6;border:1px solid #EBCDBB;border-radius:12px;padding:10px 12px;margin-top:14px}
+  .pdf-serit .dugme{text-decoration:none;display:inline-flex;align-items:center}
+
+  /* kitap ve eğitim kartı */
+  .kaynak-kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px;scroll-margin-top:80px}
+  .kaynak-kart h4{font:600 17px/1.3 Fraunces,serif}
+  .kaynak-kart .yazar{font-size:14px;color:var(--soluk)}
+  .kaynak-kart p{font-size:15px;margin-top:6px}
+  .kaynak-kart .nereden{font-size:14px;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 12px}
+  .kaynak-kart .nereden a{color:var(--vurgu);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+  .rozet{display:inline-block;font-size:14px;font-weight:600;border-radius:999px;padding:1px 9px;margin-bottom:4px}
+  .rozet.okudum{background:#E9ECDD;color:#3F4A31}
+  .rozet.okumadim{background:var(--cizgi);color:var(--soluk)}
+
   @media print{
     body.yazdiriliyor *{visibility:hidden}
     body.yazdiriliyor .basilacak, body.yazdiriliyor .basilacak *{visibility:visible}
@@ -183,17 +231,30 @@
   <p class="tek">Otelde, tezde ve kendi düzenimde denediğim yöntemleri buraya koyuyorum. Al, kendine uyarla.</p>
 </header>
 
+<div class="ara" role="search">
+  <label for="ara">Ne arıyorsun?</label>
+  <input id="ara" type="search" placeholder="Burs, kitap, sayaç, ücretsiz kurs..." autocomplete="off">
+  <div class="sonuclar" id="sonuclar" aria-live="polite"></div>
+</div>
+
 <div class="baslik" id="neden-baslik">Neden geldin?</div>
-<div class="yollar" id="yollar"></div>
+<div class="yollar cift" id="yollar"></div>
 
 <div class="baslik">Başvurusu yaklaşanlar</div>
 <div class="liste" id="yaklasan"></div>
+
+<div class="baslik" id="kendin-kur">İndir, kendin kur</div>
+<p class="not" style="margin:0 2px 10px">Her sistemin PDF'i: ne işe yarar, adım adım kurulum, yazdırıp dolduracağın sayfa. Üyelik yok, para yok.</p>
+<div class="liste" id="kitler"></div>
 
 <nav class="sekmeler" id="sekmeler" role="tablist" aria-label="Bölümler"></nav>
 <div id="bolumler"></div>
 
 <div class="baslik">Kitabım</div>
 <div id="kitap"></div>
+
+<div class="baslik" id="diger-okuduklarim">Diğer okuduklarım</div>
+<div class="liste" id="digerOkuma"></div>
 
 <div class="baslik" id="ben-kimim">Ben kimim</div>
 <div class="benkimim" id="benkimim"></div>
@@ -237,59 +298,137 @@ const KONTROL = "23.12.2026";
 const ILETISIM = "https://instagram.com/raziykya";
 
 const YOLLAR = [
-  { bolum:"otelcilik", ad:"Aile otelimiz var", alt:"Yorum toplama, oda hikâyesi, misafir rotası" },
-  { bolum:"akademi",   ad:"Başvuru ya da tez hazırlıyorum", alt:"Burs projesi, tez projesi" },
-  { bolum:"sistemler", ad:"Başlıyorum, bitiremiyorum", alt:"Sayaç ve sana göre plan" }
+  { git:"burs-bulucu", ad:"Burs ya da kariyer programı arıyorum", alt:"Son tarihe göre sıralı, türe göre süz" },
+  { git:"otelcilik", ad:"Aile otelimiz var", alt:"Yorum, oda hikâyesi, rota" },
+  { git:"sistemler", ad:"Başlıyorum, bitiremiyorum", alt:"Sayaç ve sana göre plan" },
+  { git:"odak", ad:"Odaklanamıyorum", alt:"Odak kitapları, nereden bulunur" },
+  { git:"egitim", ad:"Ücretsiz eğitim arıyorum", alt:"Kurslar ve videolar" }
 ];
 
-const BOLUMLER = [
-  {
-    id:"otelcilik", ad:"Otelcilik",
+const KAYNAK_KONTROL = "25.12.2026";
+
+/* Burs ve fırsatlar. tur: yl (yüksek lisans bursu), turizm (turizm yüksek lisansı), otel (otel kariyer programı), girisim.
+   "son" (YYYY-AA-GG) yazarsan tarih geçince kendiliğinden düşer ve 14 gün kala renklenir. */
+const FIRSAT_TURLERI = { yl:"Yüksek lisans bursu", turizm:"Turizm yüksek lisansı", otel:"Otel kariyer programı", girisim:"Girişim programı" };
+const FIRSATLAR = [
+  { tur:"yl", ulke:"Macaristan", ad:"Stipendium Hungaricum (Macaristan)", tarih:"15 Ocak 2027, 16.00", son:"2027-01-15T16:00",
+    not:"Türkiye'den iki ayrı başvuru gerekir: MEB (15 Ocak 2027, 16.00) ve Macar sistemi (1 Şubat 2027, 14.00 Orta Avrupa saati). Erken olana göre hazırlan. Harç yok; aylık burs, yurt ya da yurt katkısı ve sağlık sigortası var. Yaşam masrafının tamamına yetmeyebilir.",
+    link:"https://abdigm.meb.gov.tr/www/macaristan-hukmeti-bursu-duyurusu-2027-2028/icerik/2927/tr" },
+  { tur:"turizm", ulke:"Macaristan", ad:"Stipendium Hungaricum: Turizm Yönetimi (BGE Budapeşte)", tarih:"15 Ocak 2027, 16.00", son:"2027-01-15T16:00",
+    not:"İngilizce yüksek lisans. Yalnız turizm ya da işletme alanından mezun olanları kabul ediyor. MEB ve Macar sistemi olmak üzere iki ayrı başvuru gerekir.",
+    link:"https://apply.stipendiumhungaricum.hu/courses/course/240-msc-tourism-management" },
+  { tur:"girisim", ulke:"Türkiye", ad:"TÜSİAD Bu Gençlikte İŞ Var!", tarih:"6 Ocak 2027", son:"2027-01-06T23:59",
+    not:"Eğitim ve mentorluk programı. Dönüşümü Başlat: 18-30 yaş, 2-5 kişilik ekip, fikirden henüz gelir yok. Dönüşümü Hızlandır: ürünün ilk sürümü hazır, 18-35 yaş arası bir kurucu ortak.",
+    link:"https://bugenclikteisvar.com/basvuru" },
+  { tur:"yl", ulke:"Avrupa", ad:"Erasmus Mundus ortak yüksek lisansları", tarih:"Programa göre",
+    not:"AB bursu ayda 1.400 avro, en fazla 24 ay. Başvuru doğrudan programa yapılır; programları AB'nin kataloğundan ara.",
+    link:"https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" },
+  { tur:"turizm", ulke:"İtalya", ad:"Bologna Üniversitesi: Tourism Economics and Management (Rimini)", tarih:"Tarihi açıklanınca yazacağım",
+    not:"İngilizce yüksek lisans. 2027/28 başvuru tarihi henüz açıklanmadı; programın kabul sayfasını izle.",
+    link:"https://corsi.unibo.it/2cycle/team/admission" },
+  { tur:"otel", ulke:"Birçok ülke", ad:"Marriott Voyage: yönetici yetiştirme programı", tarih:"İlanlar açık (Mart 2027 dönemi)",
+    not:"12-18 ay süren, ücretli program. Her ülkenin ilanı ayrı; çalışma izni şartını ilanda kontrol et.",
+    link:"https://careers.marriott.com/career-journeys/early-careers/voyage-leadership-development-program/jobs?keyword=%22voyage%22" },
+  { tur:"otel", ulke:"Türkiye dahil", ad:"Hilton Management Development Programme", tarih:"Başvuru: 2027 ilkbaharı",
+    not:"Türkiye, Mısır, Suudi Arabistan ve Fas'ta. Aynı ülkede iki otelde 9'ar ay; yiyecek-içecek, ön büro ya da toplantı-etkinlik. Hedef, programdan sonraki 18 ay içinde bir departmanı yönetmek.",
+    link:"https://jobs.hilton.com/management-development-programme-emea" },
+  { tur:"otel", ulke:"İki ülke", ad:"Hilton Elevator: genel müdürlüğe giden program", tarih:"Başvuru: Eylül 2027",
+    not:"18 ay, iki ülkede 9'ar aylık iki yerleştirme. Hedef 5-8 yılda otel genel müdürü olmak. 2027 alımı kapandı, sıradaki Eylül 2027'de açılıyor.",
+    link:"https://jobs.hilton.com/elevator-hotel-leadership-programme" },
+  { tur:"yl", ulke:"AB ülkeleri", ad:"Jean Monnet Bursu (2028-29 dönemi)", tarih:"Beklenen: Ağustos-Ekim 2027",
+    not:"Geçen dönem 27 Ağustos - 27 Ekim 2026'ydı, yeni duyuruyu bekle. Türkiye vatandaşlarına AB ülkelerinde yüksek lisans bursu.",
+    link:"https://www.eeas.europa.eu/delegations/turkiye/jean-monnet-burs-programi-2027-2028-akademik-yili-basvurulari-basladi_tr" },
+  { tur:"yl", ulke:"Birleşik Krallık", ad:"Chevening Bursu (2028-29)", tarih:"Beklenen: Ağustos-Ekim 2027",
+    not:"Bir yıllık yüksek lisans. Geçen dönem 4 Ağustos - 6 Ekim 2026'ydı. Lisanstan sonra en az iki yıl iş deneyimi ve burs bitince en az iki yıl Türkiye'ye dönme şartı var.",
+    link:"https://www.gov.uk/government/news/applications-for-20272028-chevening-turkiye-awards-are-now-open" },
+  { tur:"yl", ulke:"ABD", ad:"Fulbright Yüksek Lisans Bursu (2028-29)", tarih:"Yeni çağrı açıklanmadı",
+    not:"ABD'de en fazla iki yıl. Bir akademik yıl için 60.000 dolara kadar eğitim ücreti desteği. Yalnız TC vatandaşları. Geçen dönemin son günü 10 Nisan 2026'ydı.",
+    link:"https://fulbright.org.tr/burs/3/Yüksek-Lisans-Bursu" },
+  { tur:"girisim", ulke:"Türkiye", ad:"TÜBİTAK 1812 BiGG Yatırım", tarih:"Çağrıya göre",
+    not:"Yatırım, hibe değil. Çağrı takvimini bu sayfadan izle.",
+    link:"https://www.tubitak.gov.tr/1812" }
+];
+/* Burs listesi bittiğinde nereye bakılır: kalıcı resmi kaynaklar */
+const BURS_KAYNAKLARI = [
+  { ad:"MEB Avrupa Birliği ve Dış İlişkiler: burs duyuruları", not:"Yabancı hükûmet bursları Türkiye'de önce burada duyurulur.", link:"https://abdigm.meb.gov.tr" },
+  { ad:"Erasmus Mundus kataloğu", not:"AB'nin ortak yüksek lisans programları; alan adıyla ara.", link:"https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" },
+  { ad:"DAAD burs veritabanı (Almanya)", not:"Ülke, alan ve amaçla süzülüyor. Başvurmadan önce programdaki kişiye teyit sor.", link:"https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/" },
+  { ad:"Türkiye AB Delegasyonu: Jean Monnet", not:"Türkiye vatandaşlarına AB'de yüksek lisans bursu.", link:"https://www.eeas.europa.eu/delegations/turkiye_tr" },
+  { ad:"Fulbright Türkiye", not:"ABD'de yüksek lisans ve araştırma bursları.", link:"https://fulbright.org.tr" }
+];
+
+/* Odak kitapları. okudum:true yalnız gerçekten okuduğum kitapta. Okumadığımı okumuş gibi yazmam. */
+const kyAra = s => "https://www.kitapyurdu.com/index.php?route=product/search&filter_name=" + encodeURIComponent(s);
+const ODAK_KITAPLARI = [
+  { id:"k-atomik", okudum:true, ad:"Atomik Alışkanlıklar", yazar:"James Clear",
+    gozlem:"Seni değiştiren, her gün tekrar ettiğin küçük davranışlar.",
+    yontem:"Yeni işi zaten yaptığın bir işe bağla. Kahveni koyduktan sonra 10 dakika okumak gibi.",
+    nereden:[{ ad:"Kitapyurdu'nda ara", url:kyAra("Atomik Alışkanlıklar James Clear") }] },
+  { id:"k-purdikkat", okudum:true, ad:"Pür Dikkat", yazar:"Cal Newport · Metropolis",
+    gozlem:"Bölünmeden uzun süre tek işe odaklanabilmek bugün en nadir beceri.",
+    yontem:"Takvime derin çalışma bloğu koy; blok boyunca telefon başka odada, ekranda tek iş.",
+    nereden:[{ ad:"Kitapyurdu'nda ara", url:kyAra("Pür Dikkat Cal Newport") }] },
+  { id:"k-dusunce", okudum:true, ad:"Düşüncenin Gücü", yazar:"James Allen",
+    gozlem:"Kafanda en çok tekrar ettiğin düşünce, gününün biçimini belirliyor.",
+    yontem:"Akşam seni durduran bir düşünceyi yaz, yanına onu yarın atacağın tek adıma çeviren cümleyi ekle.",
+    nereden:[{ ad:"İngilizce aslı ücretsiz ve yasal (Project Gutenberg)", url:"https://www.gutenberg.org/ebooks/4507" }, { ad:"Türkçesi: Kitapyurdu'nda ara", url:kyAra("Düşüncenin Gücü James Allen") }] },
+  { id:"k-dijital", okudum:false, ad:"Dijital Minimalizm", yazar:"Cal Newport",
+    konu:"Ekran bağımlılığından çıkmak için telefonu ve uygulamaları bilerek azaltma üzerine. Türkçesi Metropolis ve Diyojen baskılarıyla var.",
+    nereden:[{ ad:"Kitapyurdu'nda ara", url:kyAra("Dijital Minimalizm Cal Newport") }] },
+  { id:"k-calinan", okudum:false, ad:"Çalınan Dikkat: Neden Odaklanamıyoruz?", yazar:"Johann Hari · Metis",
+    konu:"Odaklanamamanın yalnız kişisel bir kusur olmadığını, dikkatimizi çekmek için tasarlanmış teknolojinin de payı olduğunu anlatıyor.",
+    nereden:[{ ad:"Kitapyurdu'nda gör", url:"https://www.kitapyurdu.com/kitap/calinan-dikkat/631597.html" }] },
+  { id:"k-akis", okudum:false, ad:"Akış: Mutluluk Bilimi", yazar:"Mihaly Csikszentmihalyi · Buzdağı",
+    konu:"İnsanın yaptığı işe zamanı unutacak kadar dalması hâlini, yani akışı inceliyor.",
+    nereden:[{ ad:"Kitapyurdu'nda ara", url:kyAra("Akış Mutluluk Bilimi Csikszentmihalyi") }] }
+];
+const KITAP_BULMA = [
+  "Telifi bitmiş kitapların aslı Project Gutenberg'de ücretsiz ve yasal: PDF değil EPUB ya da okuma sayfası olarak iner.",
+  "Yeni kitapları önce yakınındaki halk kütüphanesine sor; yoksa ödünç ya da istek listesine yazdırabilirsin.",
+  "İzinsiz PDF paylaşan sitelerden indirme. Yazarın emeği, senin cihazın için de risk."
+];
+const DIGER_OKUDUKLARIM = [
+  { ad:"İktidar · Robert Greene",
+    not:"Gözlem: Jüri, mentör ya da müşteri karşısında ne söylediğin kadar nasıl durduğun da okunuyor. Yöntem: Önemli bir görüşmeden önce üç satır yaz: ne istiyorum, karşımdaki ne istiyor, neyi söylemeyeceğim." }
+];
+
+/* Ücretsiz eğitimler. Ücret ve sertifika şartı değişebilir; KAYNAK_KONTROL tarihinde bakıldı. */
+const EGITIM_KONULARI = { odak:"Öğrenme ve odak", yz:"Yapay zekâ", dijital:"Dijital beceri" };
+const EGITIMLER = [
+  { id:"e-ogrenmeyi", konu:"odak", ad:"Learning How to Learn", kurum:"Coursera · Barbara Oakley", dil:"İngilizce, altyazı var",
+    not:"Ertelemeyi ve odaklanmayı beyin açısından anlatan, en çok izlenen derslerden. İçeriği ücretsiz izleme seçeneği var; sertifika ücretli olabilir, kaydolurken seçeneklere bak.",
+    link:"https://www.coursera.org/learn/learning-how-to-learn" },
+  { id:"e-aifluency", konu:"yz", ad:"AI Fluency: Framework & Foundations", kurum:"Anthropic Academy", dil:"İngilizce",
+    not:"Yapay zekâyla nasıl çalışılacağını anlatan ücretsiz kurs; sonunda bitirme sertifikası veriliyor.",
+    link:"https://anthropic.skilljar.com/ai-fluency-framework-foundations" },
+  { id:"e-elements", konu:"yz", ad:"Elements of AI", kurum:"Helsinki Üniversitesi ve MinnaLearn", dil:"İngilizce ve başka diller",
+    not:"Yapay zekânın temelini kod bilmeden anlatan ücretsiz kurs serisi.",
+    link:"https://www.elementsofai.com" },
+  { id:"e-btk", konu:"dijital", ad:"BTK Akademi", kurum:"Bilgi Teknolojileri ve İletişim Kurumu", dil:"Türkçe",
+    not:"Yüzlerce ücretsiz çevrim içi ders. Her ders sertifikalı değil; sertifikalı olanlar ayrıca işaretli.",
+    link:"https://www.btkakademi.gov.tr" },
+  { id:"e-google", konu:"dijital", ad:"Google kurs ve araç kütüphanesi", kurum:"Google", dil:"Türkçe",
+    not:"Dijital pazarlama, yapay zekâ ve kariyer için kurslar. Bir kısmı ücretsiz, bir kısmı ücretli sertifika; kursun sayfasında yazıyor.",
+    link:"https://grow.google/intl/tr/courses-and-tools/" }
+];
+
+/* "İndir, kendin kur" listesindeki PDF kitleri: kitler/<id>.pdf (content/tools/link_kitler.py üretir) */
+const KITLER = ["yorum-kiti", "oda-hikayesi", "gezi-rotasi", "burs-projesi", "tez-projesi", "sayac", "plan", "okuma-dikte"];
+
+const BOLUMLER = [  {
+    id:"otelcilik", ad:"Otel",
     giris:"Otelde kurduğum üç küçük proje. Şablonunu al, bu hafta kendi otelinde kur.",
     projeler:["yorum-kiti", "oda-hikayesi", "gezi-rotasi"],
-    takip:[
-      { ad:"Stipendium Hungaricum: Turizm Yönetimi (BGE Budapeşte)", tarih:"15 Ocak 2027, 16.00", son:"2027-01-15T16:00",
-        not:"İngilizce yüksek lisans. Yalnız turizm ya da işletme alanından mezun olanları kabul ediyor. Türkiye'den iki ayrı başvuru gerekir: MEB (15 Ocak 2027, 16.00) ve Macar sistemi (1 Şubat 2027, 14.00 Orta Avrupa saati). Erken olana göre hazırlan.",
-        link:"https://apply.stipendiumhungaricum.hu/courses/course/240-msc-tourism-management" },
-      { ad:"Bologna Üniversitesi: Tourism Economics and Management (Rimini)", tarih:"Tarihi açıklanınca yazacağım",
-        not:"İngilizce yüksek lisans. 2027/28 başvuru tarihi henüz açıklanmadı; programın kabul sayfasını izle.",
-        link:"https://corsi.unibo.it/2cycle/team/admission" },
-      { ad:"Marriott Voyage: yönetici yetiştirme programı", tarih:"İlanlar açık (Mart 2027 dönemi)",
-        not:"12-18 ay süren, ücretli program. Her ülkenin ilanı ayrı; çalışma izni şartını ilanda kontrol et.",
-        link:"https://careers.marriott.com/career-journeys/early-careers/voyage-leadership-development-program/jobs?keyword=%22voyage%22" },
-      { ad:"Hilton Management Development Programme (Türkiye dahil)", tarih:"Başvuru: 2027 ilkbaharı",
-        not:"Türkiye, Mısır, Suudi Arabistan ve Fas'ta. Aynı ülkede iki otelde 9'ar ay; yiyecek-içecek, ön büro ya da toplantı-etkinlik. Hedef, programdan sonraki 18 ay içinde bir departmanı yönetmek.",
-        link:"https://jobs.hilton.com/management-development-programme-emea" },
-      { ad:"Hilton Elevator: genel müdürlüğe giden program", tarih:"Başvuru: Eylül 2027",
-        not:"18 ay, iki ülkede 9'ar aylık iki yerleştirme. Hedef 5-8 yılda otel genel müdürü olmak. 2027 alımı kapandı, sıradaki Eylül 2027'de açılıyor.",
-        link:"https://jobs.hilton.com/elevator-hotel-leadership-programme" }
-    ],
-    okuduklarim:[],
+    firsat:{ metin:"Turizm yüksek lisansları ve otel kariyer programları", filtre:"otel" },
     cagri:{ baslik:"Kendi otelinde nereden başlayacağını bilmiyorsan",
             metin:"Bana otelinin adını ve en çok zamanını alan işi yaz. Önce hangisini kurman gerektiğini birlikte bakalım.",
             dugme:"Instagram'da OTEL yaz" }
   },
   {
-    id:"akademi", ad:"Akademi",
-    giris:"Başvurunu ve tez kaynaklarını tek yerde toplayan iki proje. Tabloları hazır.",
+    id:"akademi", ad:"Burs ve tez",
+    giris:"Burs ve kariyer programlarını son tarihe göre sıraladım. Altında başvurunu ve tez kaynaklarını toplayan iki proje var.",
+    bulucu:true,
     projeler:["burs-projesi", "tez-projesi"],
-    takip:[
-      { ad:"Stipendium Hungaricum (Macaristan)", tarih:"15 Ocak 2027, 16.00", son:"2027-01-15T16:00",
-        not:"Türkiye'den iki ayrı başvuru gerekir: MEB (15 Ocak 2027, 16.00) ve Macar sistemi (1 Şubat 2027, 14.00 Orta Avrupa saati). Erken olana göre hazırlan. Harç yok; aylık burs, yurt ya da yurt katkısı ve sağlık sigortası var. Yaşam masrafının tamamına yetmeyebilir.",
-        link:"https://abdigm.meb.gov.tr/www/macaristan-hukmeti-bursu-duyurusu-2027-2028/icerik/2927/tr" },
-      { ad:"Erasmus Mundus ortak yüksek lisansları", tarih:"Programa göre",
-        not:"AB bursu ayda 1.400 avro, en fazla 24 ay. Başvuru doğrudan programa yapılır; programları AB'nin kataloğundan ara.",
-        link:"https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" },
-      { ad:"Jean Monnet Bursu (2028-29 dönemi)", tarih:"Beklenen: Ağustos-Ekim 2027",
-        not:"Geçen dönem 27 Ağustos - 27 Ekim 2026'ydı, yeni duyuruyu bekle. Türkiye vatandaşlarına AB ülkelerinde yüksek lisans bursu.",
-        link:"https://www.eeas.europa.eu/delegations/turkiye/jean-monnet-burs-programi-2027-2028-akademik-yili-basvurulari-basladi_tr" },
-      { ad:"Chevening Bursu (Birleşik Krallık, 2028-29)", tarih:"Beklenen: Ağustos-Ekim 2027",
-        not:"Bir yıllık yüksek lisans. Geçen dönem 4 Ağustos - 6 Ekim 2026'ydı. Lisanstan sonra en az iki yıl iş deneyimi ve burs bitince en az iki yıl Türkiye'ye dönme şartı var.",
-        link:"https://www.gov.uk/government/news/applications-for-20272028-chevening-turkiye-awards-are-now-open" },
-      { ad:"Fulbright Yüksek Lisans Bursu (ABD, 2028-29)", tarih:"Yeni çağrı açıklanmadı",
-        not:"ABD'de en fazla iki yıl. Bir akademik yıl için 60.000 dolara kadar eğitim ücreti desteği. Yalnız TC vatandaşları. Geçen dönemin son günü 10 Nisan 2026'ydı.",
-        link:"https://fulbright.org.tr/burs/3/Yüksek-Lisans-Bursu" }
-    ],
     okuduklarim:[
       { ad:"Sanatalart", not:"Uzun süre yazdığım yazılar.", link:"" },
       { ad:"Daktilomun Nefesi", not:"Uzun süre yazdığım yazılar.", link:"" }
@@ -298,37 +437,23 @@ const BOLUMLER = [
     cagri:{ baslik:"Denedin, bir yerde takıldın mı?", metin:"Bana yaz.", dugme:"Instagram'da yaz" }
   },
   {
-    id:"sistemler", ad:"Sistemler",
+    id:"sistemler", ad:"Sistem",
     giris:"Uzun oturamayanlar için sayaç ve plan, İngilizce okuma için bir araç. Üyelik yok, hemen çalışır.",
     projeler:["sayac", "plan", "okuma-dikte"],
-    takip:[
-      { ad:"TÜBİTAK 1812 BiGG Yatırım", tarih:"Çağrıya göre",
-        not:"Yatırım, hibe değil. Çağrı takvimini bu sayfadan izle.",
-        link:"https://www.tubitak.gov.tr/1812" },
-      { ad:"TÜSİAD Bu Gençlikte İŞ Var!", tarih:"6 Ocak 2027", son:"2027-01-06T23:59",
-        not:"Eğitim ve mentorluk programı. Dönüşümü Başlat: 18-30 yaş, 2-5 kişilik ekip, fikirden henüz gelir yok. Dönüşümü Hızlandır: ürünün ilk sürümü hazır, 18-35 yaş arası bir kurucu ortak.",
-        link:"https://bugenclikteisvar.com/basvuru" }
-    ],
-    okuduklarim:[],
+    firsat:{ metin:"Girişim ve hızlandırma programları", filtre:"girisim" },
     cagri:{ baslik:"Denedin, bir yerde takıldın mı?", metin:"Bana yaz.", dugme:"Instagram'da yaz" }
   },
   {
-    id:"okuduklarim", ad:"Okuduklarım",
-    giris:"Okuduğum kitaplardan aldığım birer gözlem ve sana uyarlayabileceğin birer yöntem.",
+    id:"odak", ad:"Odak kitapları", odak:true,
+    giris:"Odaklanmakla ilgili kitaplar. Okuduklarımı ve henüz okumadıklarımı ayrı yazdım; nereden bulacağın her kitabın altında.",
     projeler:[],
-    takip:[],
-    okuduklarim:[
-      { ad:"Atomik Alışkanlıklar · James Clear",
-        not:"Gözlem: Seni değiştiren, her gün tekrar ettiğin küçük davranışlar. Yöntem: Yeni işi zaten yaptığın bir işe bağla. Kahveni koyduktan sonra 10 dakika okumak gibi." },
-      { ad:"Pür Dikkat · Cal Newport",
-        not:"Gözlem: Bölünmeden uzun süre tek işe odaklanabilmek bugün en nadir beceri. Yöntem: Takvime derin çalışma bloğu koy; blok boyunca telefon başka odada, ekranda tek iş." },
-      { ad:"Düşüncenin Gücü · James Allen",
-        not:"Gözlem: Kafanda en çok tekrar ettiğin düşünce, gününün biçimini belirliyor. Yöntem: Akşam seni durduran bir düşünceyi yaz, yanına onu yarın atacağın tek adıma çeviren cümleyi ekle." },
-      { ad:"İktidar · Robert Greene",
-        not:"Gözlem: Jüri, mentör ya da müşteri karşısında ne söylediğin kadar nasıl durduğun da okunuyor. Yöntem: Önemli bir görüşmeden önce üç satır yaz: ne istiyorum, karşımdaki ne istiyor, neyi söylemeyeceğim." }
-    ],
-    okuduklarimBaslik:"Okuduklarım",
     cagri:{ baslik:"Sen ne okuyorsun?", metin:"Bana yaz, listeme bakayım.", dugme:"Instagram'da yaz" }
+  },
+  {
+    id:"egitim", ad:"Eğitim", egitim:true,
+    giris:"Ücretsiz izleyebileceğin kurslar ve videolar. Konuya göre süz.",
+    projeler:[],
+    cagri:{ baslik:"Bir eğitim önermek ister misin?", metin:"Bana yaz, bakıp ekleyeyim.", dugme:"Instagram'da yaz" }
   }
 ];
 
@@ -590,23 +715,46 @@ function ekDen(ad){
   return ad + "'" + (sert ? "t" : "d") + (kalin ? "an" : "en");
 }
 
+/* ---- yönlendirme: sekme, kart, kitap, eğitim, burs bulucu ---- */
+function hedefeGit(id){
+  id = TAKMA[id] || id;
+  const el = document.getElementById(id); if(!el) return false;
+  const bol = el.closest(".bolum"); if(bol) sekmeAc(bol.id.replace("bolum-", ""));
+  if(PROJELER[id]) kartAc(id, true);
+  const git = () => el.scrollIntoView({block:"start"});
+  requestAnimationFrame(git); setTimeout(git, 350); if(document.fonts) document.fonts.ready.then(git);
+  if(!PROJELER[id]){ el.classList.remove("vurgula"); void el.offsetWidth; el.classList.add("vurgula"); }
+  return true;
+}
+function git(h){
+  if(BOLUMLER.some(b => b.id === h)){ sekmeAc(h); requestAnimationFrame(() => $("#sekmeler").scrollIntoView({block:"start"})); return true; }
+  return hedefeGit(h);
+}
+
 /* ---- üst kısım ---- */
-$("#yollar").innerHTML = YOLLAR.map(y => `<button class="yol" data-bolum="${y.bolum}"><b>${esc(y.ad)}</b><span>${esc(y.alt)}</span></button>`).join("");
-document.querySelectorAll(".yol").forEach(b => b.onclick = () => { sekmeAc(b.dataset.bolum); $("#sekmeler").scrollIntoView({block:"start"}); });
+$("#yollar").innerHTML = YOLLAR.map(y => `<button class="yol" data-git="${esc(y.git)}"><b>${esc(y.ad)}</b><span>${esc(y.alt)}</span></button>`).join("");
+document.querySelectorAll(".yol").forEach(b => b.onclick = () => { if(git(b.dataset.git)) history.replaceState(null, "", "#" + b.dataset.git); });
 
 const satir = x => {
-  const ic = `<div class="ust"><h4>${esc(x.ad)}</h4>${x.tarih ? `<span class="tarih">${esc(x.tarih)}</span>` : ""}</div><p>${esc(x.not)}</p>${kalanEtiket(x)}`;
+  const ic = `${x.etiket ? `<span class="etiket">${esc(x.etiket)}</span>` : ""}<div class="ust"><h4>${esc(x.ad)}</h4>${x.tarih ? `<span class="tarih">${esc(x.tarih)}</span>` : ""}</div>${x.not ? `<p>${esc(x.not)}</p>` : ""}${kalanEtiket(x)}`;
   return x.link ? `<a class="satir" href="${esc(x.link)}" target="_blank" rel="noopener">${ic}</a>` : `<div class="satir">${ic}</div>`;
 };
 function kalanEtiket(x){
   if(!x.son) return ""; const g = gunKaldi(x.son);
   return g >= 0 ? `<span class="kalan">${g === 0 ? "Bugün son gün" : g + " gün kaldı"}</span>` : "";
 }
+const anaAd = x => x.ad.split(/[:(]/)[0].trim();
 const gorulen = new Set();
-const yak = BOLUMLER.flatMap(b => b.takip).filter(x => x.son && acik(x) && x.link && !gorulen.has(x.ad.split(/[:(]/)[0].trim()) && gorulen.add(x.ad.split(/[:(]/)[0].trim()))
-  .sort((a, b) => a.son.localeCompare(b.son)).slice(0, 3);
+const yak = FIRSATLAR.filter(x => x.son && acik(x) && x.link).sort((a, b) => a.son.localeCompare(b.son))
+  .filter(x => !gorulen.has(anaAd(x)) && gorulen.add(anaAd(x))).slice(0, 3);
 $("#yaklasan").innerHTML = (yak.length ? yak.map(x => satir({...x, not:""})).join("") : `<div class="satir"><p>Şu an yaklaşan son tarih yok.</p></div>`)
-  + `<p class="not">Tarihler ${KONTROL}'de resmi sayfalardan kontrol edildi. Ayrıntısı sekmelerde.</p>`;
+  + `<p class="not">Tarihler ${KAYNAK_KONTROL}'de resmi sayfalardan kontrol edildi. <a href="#burs-bulucu" data-git="burs-bulucu">Bütün liste: burs bulucu →</a></p>`;
+
+/* ---- indir, kendin kur ---- */
+const kitPdf = id => "kitler/" + id + ".pdf";
+$("#kitler").innerHTML = KITLER.map(id => { const p = PROJELER[id];
+  return `<div class="kit"><div class="bilgi"><h4><a href="#${id}" data-git="${id}">${esc(p.ad)}</a></h4><p>${esc(p.alacagin)}</p></div>
+    <a class="dugme" href="${kitPdf(id)}" download>PDF</a></div>`; }).join("");
 
 /* ---- sekmeler ---- */
 $("#sekmeler").innerHTML = BOLUMLER.map((b, i) =>
@@ -621,6 +769,7 @@ function projeKart(id){
       <span class="ac">Aç</span>
     </button>
     <div class="proje-ic" id="ic-${id}">
+      ${KITLER.includes(id) ? `<div class="pdf-serit"><a class="dugme" href="${kitPdf(id)}" download>PDF kurulum kitini indir</a><span class="kucuk">Adımlar ve yazdırıp dolduracağın sayfa.</span></div>` : ""}
       <h5>Sorun</h5><p>${esc(p.sorun)}</p><p class="kimin">Kimin işine yarar: ${esc(p.kimin)}</p>
       <h5>Ne kurdum</h5><ul>${p.kurdum.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <h5>Sen nasıl kurarsın</h5><ol>${p.adimlar.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
@@ -637,22 +786,80 @@ function projeKart(id){
   </article>`;
 }
 
+const filtreDugmeleri = (turler, veri) => `<button aria-pressed="true" data-${veri}="">Hepsi</button>` +
+  Object.entries(turler).map(([k, ad]) => `<button aria-pressed="false" data-${veri}="${k}">${esc(ad)}</button>`).join("");
+
+function bursBulucu(){
+  return `<div class="baslik" id="burs-bulucu">Burs bulucu</div>
+    <div class="filtre" id="bursFiltre" role="group" aria-label="Türe göre süz">${filtreDugmeleri(FIRSAT_TURLERI, "tur")}</div>
+    <div class="liste" id="bursListe" aria-live="polite"></div>
+    <p class="not">Tarihler ${KAYNAK_KONTROL}'de resmi sayfalardan kontrol edildi. Başvurmadan önce resmi sayfaya bak.</p>
+    <div class="baslik">Liste bitince nereye bakılır</div>
+    <div class="liste">${BURS_KAYNAKLARI.map(satir).join("")}</div>`;
+}
+function bursCiz(turler){
+  const t = (turler || []).filter(Boolean);
+  document.querySelectorAll("#bursFiltre button").forEach(b => b.setAttribute("aria-pressed", t.length ? t.includes(b.dataset.tur) : !b.dataset.tur));
+  const liste = FIRSATLAR.filter(acik).filter(x => !t.length || t.includes(x.tur))
+    .sort((a, b) => (a.son ? 0 : 1) - (b.son ? 0 : 1) || (a.son || "").localeCompare(b.son || ""));
+  $("#bursListe").innerHTML = liste.length ? liste.map(x => satir({...x, etiket:FIRSAT_TURLERI[x.tur] + " · " + x.ulke})).join("")
+    : `<div class="satir"><p>Bu türde açık kayıt yok. Aşağıdaki kaynaklara bak.</p></div>`;
+}
+
+function kitapKart(k){
+  return `<article class="kaynak-kart" id="${k.id}">
+    <span class="rozet ${k.okudum ? "okudum" : "okumadim"}">${k.okudum ? "Okudum" : "Henüz okumadım"}</span>
+    <h4>${esc(k.ad)}</h4><div class="yazar">${esc(k.yazar)}</div>
+    ${k.okudum ? `<p><b>Gözlem:</b> ${esc(k.gozlem)}</p><p><b>Yöntem:</b> ${esc(k.yontem)}</p>` : `<p>${esc(k.konu)}</p>`}
+    <div class="nereden">${k.nereden.map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.ad)} →</a>`).join("")}</div>
+  </article>`;
+}
+function odakBolumu(){
+  const ok = ODAK_KITAPLARI.filter(k => k.okudum), yok = ODAK_KITAPLARI.filter(k => !k.okudum);
+  return `<div class="baslik">Okuduklarım</div><div class="liste">${ok.map(kitapKart).join("")}</div>
+    <div class="baslik">Henüz okumadıklarım</div><div class="liste">${yok.map(kitapKart).join("")}</div>
+    <div class="baslik">Kitabı nereden bulursun</div><div class="kutu ornek"><ul>${KITAP_BULMA.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+
+function egitimKart(e){
+  return `<article class="kaynak-kart" id="${e.id}" data-konu="${e.konu}">
+    <span class="etiket">${esc(EGITIM_KONULARI[e.konu])} · ${esc(e.dil)}</span>
+    <h4>${esc(e.ad)}</h4><div class="yazar">${esc(e.kurum)}</div><p>${esc(e.not)}</p>
+    <div class="nereden"><a href="${esc(e.link)}" target="_blank" rel="noopener">Eğitime git →</a></div>
+  </article>`;
+}
+function egitimBolumu(){
+  return `<div class="filtre" id="egitimFiltre" role="group" aria-label="Konuya göre süz">${filtreDugmeleri(EGITIM_KONULARI, "konu")}</div>
+    <div class="liste" id="egitimListe">${EGITIMLER.map(egitimKart).join("")}</div>
+    <p class="not">Ücret ve sertifika şartları ${KAYNAK_KONTROL}'de kursların kendi sayfasından kontrol edildi; değişebilir.</p>`;
+}
+
 $("#bolumler").innerHTML = BOLUMLER.map((b, i) => {
-  const tk = b.takip.filter(acik);
   const ok = (b.okuduklarim || []).filter(x => x.link !== "");
   return `<section class="bolum ${i ? "" : "aktif"}" id="bolum-${b.id}" role="tabpanel" aria-labelledby="sekme-${b.id}">
     <p class="bolum-giris">${esc(b.giris)}</p>
+    ${b.bulucu ? bursBulucu() : ""}
+    ${b.odak ? odakBolumu() : ""}
+    ${b.egitim ? egitimBolumu() : ""}
     ${b.projeler.length ? `<div class="baslik">Projeler</div>${b.projeler.map(projeKart).join("")}` : ""}
-    ${tk.length ? `<div class="baslik">Başvurulabilecekler</div><div class="liste">${tk.map(satir).join("")}</div>
-      <p class="not">Tarihler ${KONTROL}'de resmi sayfalardan kontrol edildi. Başvurmadan önce resmi sayfaya bak.</p>` : ""}
+    ${b.firsat ? `<div class="cagri"><h3>${esc(b.firsat.metin)}</h3><p>Son tarihe göre sıralı liste burs bulucuda.</p>
+      <button class="dugme" data-firsat="${esc(b.firsat.filtre)}">Listeyi aç</button></div>` : ""}
     ${ok.length ? `<div class="baslik">${esc(b.okuduklarimBaslik || "Okuduklarım")}</div><div class="liste">${ok.map(satir).join("")}</div>` : ""}
     <div class="cagri"><h3>${esc(b.cagri.baslik)}</h3><p>${esc(b.cagri.metin)}</p>
       <a class="dugme" href="${ILETISIM}" target="_blank" rel="noopener">${esc(b.cagri.dugme)}</a></div>
   </section>`;
 }).join("");
+bursCiz([]);
+document.querySelectorAll("#bursFiltre button").forEach(b => b.onclick = () => bursCiz([b.dataset.tur]));
+document.querySelectorAll("[data-firsat]").forEach(b => b.onclick = () => { bursCiz(b.dataset.firsat.split(",")); hedefeGit("burs-bulucu"); });
+document.querySelectorAll("#egitimFiltre button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#egitimFiltre button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("#egitimListe .kaynak-kart").forEach(k => k.hidden = !!b.dataset.konu && k.dataset.konu !== b.dataset.konu);
+});
 
 $("#kitap").innerHTML = `<div class="kitap"><div class="bilgi"><h3>${esc(KITAP.ad)}</h3><p>${esc(KITAP.aciklama)}</p></div>
   <a class="dugme" href="${esc(KITAP.link)}" target="_blank" rel="noopener">${esc(KITAP.dugme)}</a></div>`;
+$("#digerOkuma").innerHTML = DIGER_OKUDUKLARIM.map(satir).join("");
 $("#benkimim").innerHTML = BEN_KIMIM.map(p => `<p>${esc(p)}</p>`).join("");
 
 function sekmeAc(id){
@@ -667,7 +874,7 @@ document.querySelectorAll("#sekmeler button").forEach((b, i, hepsi) => {
   };
 });
 function kartAc(id, ac){
-  const k = document.getElementById(id); if(!k) return;
+  const k = document.getElementById(id); if(!k || !k.classList.contains("proje")) return;
   const durum = ac == null ? !k.classList.contains("acik") : ac;
   k.classList.toggle("acik", durum);
   const b = k.querySelector(".proje-bas"); b.setAttribute("aria-expanded", durum); k.querySelector(".ac").textContent = durum ? "Kapat" : "Aç";
@@ -676,16 +883,39 @@ document.querySelectorAll(".proje-bas").forEach(b => b.onclick = () => {
   const id = b.parentElement.id; kartAc(id);
   if(b.parentElement.classList.contains("acik") && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
 });
+/* sayfa içi bağlantılar sekmeyi de açsın */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-git]"); if(!a) return;
+  e.preventDefault(); if(git(a.dataset.git)) history.replaceState(null, "", "#" + a.dataset.git);
+});
 function adrestenAc(){
-  const h = decodeURIComponent(location.hash.slice(1)); if(!h) return;
-  const id = TAKMA[h] || h;
-  if(PROJELER[id]){
-    const b = BOLUMLER.find(x => x.projeler.includes(id)); sekmeAc(b.id); kartAc(id, true);
-    const git = () => document.getElementById(id).scrollIntoView({block:"start"});
-    requestAnimationFrame(git); setTimeout(git, 350); if(document.fonts) document.fonts.ready.then(git);
-  } else if(BOLUMLER.some(b => b.id === h)){ sekmeAc(h); requestAnimationFrame(() => $("#sekmeler").scrollIntoView({block:"start"})); }
+  const h = decodeURIComponent(location.hash.slice(1)); if(h) git(h);
 }
 window.addEventListener("hashchange", adrestenAc);
+
+/* ---- arama ---- */
+const sade = s => String(s || "").toLocaleLowerCase("tr").replace(/[ıİ]/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g")
+  .replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[âà]/g, "a").replace(/î/g, "i").replace(/û/g, "u");
+const INDEKS = [
+  ...Object.entries(PROJELER).map(([id, p]) => ({ tur:"Proje", ad:p.ad, alt:p.alacagin, git:id, metin:[p.ad, p.alacagin, p.sorun, p.kimin, p.tur, ...p.kurdum].join(" ") })),
+  ...KITLER.map(id => ({ tur:"PDF kurulum kiti", ad:PROJELER[id].ad, alt:"İndir, yazdır, kendin kur", url:kitPdf(id), metin:"pdf indir kit kurulum yazdir " + PROJELER[id].ad })),
+  ...FIRSATLAR.filter(acik).map(x => ({ tur:FIRSAT_TURLERI[x.tur], ad:x.ad, alt:x.tarih, url:x.link, metin:["burs program basvuru", x.ad, x.ulke, x.not, FIRSAT_TURLERI[x.tur]].join(" ") })),
+  ...BURS_KAYNAKLARI.map(x => ({ tur:"Burs kaynağı", ad:x.ad, alt:x.not, url:x.link, metin:"burs kaynak " + x.ad + " " + x.not })),
+  ...ODAK_KITAPLARI.map(k => ({ tur:"Odak kitabı", ad:k.ad, alt:k.yazar, git:k.id, metin:["kitap odak odaklanma dikkat", k.ad, k.yazar, k.gozlem, k.yontem, k.konu].join(" ") })),
+  ...EGITIMLER.map(e => ({ tur:"Ücretsiz eğitim", ad:e.ad, alt:e.kurum, git:e.id, metin:["egitim kurs video ucretsiz sertifika", e.ad, e.kurum, e.not, EGITIM_KONULARI[e.konu]].join(" ") }))
+].map(x => ({ ...x, s:sade(x.metin + " " + x.tur) }));
+function araCiz(){
+  const q = sade($("#ara").value).trim(), kelimeler = q.split(/\s+/).filter(w => w.length > 1);
+  if(!kelimeler.length){ $("#sonuclar").innerHTML = ""; return; }
+  const bulunan = INDEKS.filter(x => kelimeler.every(w => x.s.includes(w))).slice(0, 8);
+  $("#sonuclar").innerHTML = bulunan.length ? bulunan.map((x, i) => {
+    const ic = `<em>${esc(x.tur)}</em><b>${esc(x.ad)}</b><span>${esc(x.alt)}</span>`;
+    return x.url ? `<a class="sonuc-s" href="${esc(x.url)}" ${x.url.startsWith("kitler/") ? "download" : 'target="_blank" rel="noopener"'}>${ic}</a>`
+      : `<button class="sonuc-s" data-sonuc-git="${esc(x.git)}">${ic}</button>`;
+  }).join("") : `<div class="sonuc-s"><b>Sonuç yok</b><span>Başka bir kelime dene: burs, kitap, sayaç, kurs, otel.</span></div>`;
+  document.querySelectorAll("[data-sonuc-git]").forEach(b => b.onclick = () => { if(git(b.dataset.sonucGit)) history.replaceState(null, "", "#" + b.dataset.sonucGit); });
+}
+$("#ara").addEventListener("input", araCiz);
 
 /* =========================== ARAÇLAR =========================== */
 const ARACLAR = {};
